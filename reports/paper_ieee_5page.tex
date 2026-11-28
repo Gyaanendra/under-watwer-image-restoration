@@ -63,7 +63,7 @@
 	\maketitle
 	
 	\begin{abstract}
-		Underwater photos lose red light quickly and pick up blue-green haze from scattering. Mamba-based selective state space models (SSMs) capture long-range context in linear time, but flattening a $256\times256$ feature map into 65{,}536 tokens makes eager PyTorch launch too many small kernels and spend over 6.3\,h per epoch on an RTX 4060 GPU. We study Mamba-based underwater image enhancement (UIE) on LSUI under two setups. \emph{Regime~A} uses the published 4-way 1D scan from WaterMamba~\cite{wm} and Hero-Mamba~\cite{hm} as a fidelity ceiling (27.14\,dB PSNR on WaterMamba). \emph{Regime~B} pools features along rows and columns into two 256-step vectors instead. It runs without custom CUDA code, keeps 98.6\% of Regime~A PSNR (26.77\,dB), and trains $43.6\times$ to $250\times$ faster per epoch. Across 19 ablations, Simplified Channel Attention (SCA) beats cross-channel SSM scans at $151.8\times$ the speed, and a row-column (RC) spatial gate fixes Hero-Mamba's dark-bias artifact. Zero-shot tests on UIEB show the same 1D-to-2D retention (98.7\% PSNR) on unseen water types.
+		Underwater photos lose red light fast and pick up blue-green haze from scattering. Mamba-style selective state space models (SSMs) pass context across an image in linear time, but flattening a $256\times256$ feature map into 65{,}536 tokens forces eager PyTorch to launch too many small kernels and spend over 6.3\,h per epoch on an RTX 4060 GPU. We compare two Mamba-based underwater image enhancement (UIE) setups on LSUI. \emph{Regime~A} runs the published 4-way 1D scan from WaterMamba (WM)~\cite{wm} and Hero-Mamba (HM)~\cite{hm} as our accuracy benchmark (27.14\,dB PSNR on WM). \emph{Regime~B} pools features along rows and columns into two 256-step vectors instead. It needs no custom CUDA code, keeps 98.6\% of Regime~A's PSNR (26.77\,dB), and speeds up epochs by $43.6\times$ to $250\times$. In 19 ablation runs, Simplified Channel Attention (SCA) beats cross-channel SSM scans at $151.8\times$ the speed, and a row-column (RC) spatial gate removes the dark-bias shift in HM. Testing LSUI weights directly on UIEB gives nearly the same 1D-to-2D retention (98.7\% PSNR) on unseen water types.
 	\end{abstract}
 	
 	\begin{IEEEkeywords}
@@ -81,22 +81,22 @@
 	\end{figure*}
 	
 	\section{Introduction and Related Work}
-	Autonomous underwater vehicles (AUVs) depend on optical cameras for navigation, seafloor mapping, and habitat surveys~\cite{ushape}. Water alters those images according to the Jaffe--McGlamery model~\cite{mcglamery,jaffe}:
+	Autonomous underwater vehicles (AUVs) use optical cameras for navigation, seafloor mapping, and habitat surveys~\cite{ushape}. Water degrades those frames according to the Jaffe--McGlamery model~\cite{mcglamery,jaffe}:
 	\begin{equation}
 		I_c(x) = J_c(x)t_c(x) + B_c\bigl(1 - t_c(x)\bigr),
 	\end{equation}
-	with transmission $t_c(x) = e^{-\beta_c d(x)}$. Red light (650--700\,nm) dies out within 3--5\,m, so deeper shots look cyan-blue and washed out (Fig.~\ref{fig:qual}).
+	with transmission $t_c(x) = e^{-\beta_c d(x)}$. Red light (650--700\,nm) dies out within 3--5\,m, so deeper shots look cyan-blue and low-contrast (Fig.~\ref{fig:qual}).
 	
-	Older UIE methods invert this model with priors like UDCP and Sea-thru. CNN and GAN networks such as U-GAN~\cite{ugan}, FUnIE-GAN~\cite{funie}, and CE-VAE~\cite{cevae} run fast, but their small local kernels miss uneven illumination across large scenes. Vision transformers (ViTs)~\cite{ushape} model global context via self-attention, yet their $\mathcal{O}(N^2)$ cost in token count $N$ is too heavy for small embedded AUVs.
+	Early UIE algorithms try to invert (1) using physical priors like UDCP and Sea-thru. CNN and GAN networks such as U-GAN~\cite{ugan}, FUnIE-GAN~\cite{funie}, and CE-VAE~\cite{cevae} run fast, but small local kernels miss uneven illumination across wide scenes. Vision transformers (ViTs)~\cite{ushape} model global context via self-attention, but quadratic $\mathcal{O}(N^2)$ cost in token count $N$ makes them hard to run on small AUVs.
 	
-	SSMs such as Mamba~\cite{mamba}, VMamba~\cite{vmamba}, and Vision Mamba~\cite{vim} pass global context in $\mathcal{O}(N)$ time. For UIE, \emph{WaterMamba} (WM)~\cite{wm} uses spatial (SOSS) and cross-channel (CCOSS) scans, and \emph{Hero-Mamba} (HM)~\cite{hm} pairs spatial and FFT-domain scans with a background-light prior. Because SSMs run as 1D causal recurrences, flattening a $256\times256$ map along four paths creates $L=65{,}536$ steps. In eager PyTorch without a fused CUDA kernel, those loops took 22{,}780\,s ($\sim$6.33\,h) per epoch on our RTX 4060 GPU. We ask whether simple 1D row and column projections can capture subsea light falloff without scanning every pixel one by one.
+	SSMs such as Mamba~\cite{mamba}, VMamba~\cite{vmamba}, and Vision Mamba~\cite{vim} pass global context in $\mathcal{O}(N)$ time. For UIE, WM~\cite{wm} uses spatial (SOSS) and cross-channel (CCOSS) scans, while HM~\cite{hm} pairs spatial and FFT-domain scans with a background-light prior. Because SSMs run as 1D causal recurrences, flattening a $256\times256$ map along four paths creates $L=65{,}536$ steps. In eager PyTorch without a fused CUDA kernel, those loops took 22{,}780\,s ($\sim$6.33\,h) per epoch on our RTX 4060 GPU. We ask whether simple 1D row and column projections can track subsea light falloff without scanning every pixel one by one.
 	
 	\subsection{Contributions}
 	\begin{itemize}
-		\item \textbf{Directional Pooling (Regime B)}: Pooling features along rows and columns drops sequence length from 65{,}536 to 256. Row means track depth attenuation, column means track strobe falloff, and PyTorch epochs speed up by up to $250\times$.
-		\item \textbf{1D Baseline Audit (Regime A)}: We re-train the published 1D scans~\cite{wm,hm} with native CUDA to set an upper bound. Our runs beat the numbers reported earlier on LSUI because those baselines were under-trained.
-		\item \textbf{19-Model Ablation Suite}: Separating spatial scans from channel mixing shows that SCA~\cite{nafnet} outperforms CCOSS and trains $151.8\times$ faster. An RC spatial gate also removes HM's dark vignette.
-		\item \textbf{Cross-Dataset Transfer}: Zero-shot UIEB tests (using LSUI-trained weights) show that the 1D-to-2D retention ratio ($\sim$98.6--98.7\%) holds across datasets.
+		\item \textbf{Directional Pooling (Regime B)}: Pooling features along rows and columns cuts sequence length from 65{,}536 to 256. Row means follow depth attenuation, column means follow strobe falloff, and PyTorch epochs speed up by up to $250\times$.
+		\item \textbf{1D Baseline Audit (Regime A)}: We re-train the published 1D scans~\cite{wm,hm} with native CUDA as an accuracy benchmark. Our runs beat earlier LSUI scores because those baselines were under-trained.
+		\item \textbf{19-Model Ablation Suite}: We split spatial scanning from channel mixing and found that SCA~\cite{nafnet} beats CCOSS while training $151.8\times$ faster. An RC spatial gate also clears HM's dark vignette.
+		\item \textbf{Cross-Dataset Transfer}: Running LSUI-trained checkpoints directly on UIEB confirms that the 1D-to-2D retention ratio ($\sim$98.6--98.7\%) holds across datasets.
 	\end{itemize}
 	
 	\section{Proposed Method}
@@ -166,7 +166,7 @@
 	\begin{equation}
 		\hat Y = X \odot \sigma\bigl(\mathrm{Expand}(Y_{\text{row}}) + \mathrm{Expand}(Y_{\text{col}})\bigr).
 	\end{equation}
-	Sequential steps drop from $65{,}536$ to $256 + 256 = 512$. This gives three practical benefits. First, the short loop trains in plain PyTorch without custom CUDA code, so it runs on edge devices. Second, sunlight fades with depth, so row means act as a depth profile while column means track horizontal strobe falloff. Third, spatial averaging damps high-frequency marine snow noise.
+	Sequential steps drop from $65{,}536$ to $256 + 256 = 512$. Three practical reasons led us to this choice: (1)~the short loop trains in plain PyTorch without custom CUDA code, fitting edge hardware; (2)~sunlight drops with depth, so row means follow vertical attenuation while column means follow horizontal strobe falloff; and (3)~spatial averaging smooths out high-frequency marine snow.
 	
 	\begin{algorithm}[t]
 		\caption{Regime~B: Orthogonal Pooled Spatial Scan}\label{alg:pool}
@@ -273,24 +273,24 @@
 	\end{table*}
 	
 	\subsection{Cross-Dataset Generalization on UIEB}
-	We test LSUI-trained weights zero-shot on UIEB (890 real scenes, Table~\ref{tab:cross}) to check for dataset overfitting. Domain shift lowers raw PSNR across all models, yet WM 1D holds 20.12\,dB PSNR and 0.872 SSIM. The relative 1D-to-2D gap stays nearly constant across both datasets: WM Pooled 2D keeps \textbf{98.7\%} of WM 1D's PSNR on UIEB (19.85 vs.\ 20.12\,dB, $-1.3\%$ drop) and \textbf{99.2\%} of its SSIM (0.865 vs.\ 0.872), matching the \textbf{98.6\%} PSNR retention ($-1.4\%$ drop) on LSUI. HM shows the same pattern (98.8\% PSNR retention on UIEB, 19.42 vs.\ 19.66\,dB). Both Regime~B and W-1a (19.78\,dB) also beat U-Shape ViT (18.24\,dB) by $>1.5$\,dB. Orthogonal pooling thus captures domain-invariant attenuation rather than LSUI-only color statistics.
+	We run LSUI-trained checkpoints directly on UIEB (890 real scenes, Table~\ref{tab:cross}) with no fine-tuning to test for dataset overfitting. Domain shift lowers raw PSNR for every model, yet WM 1D keeps 20.12\,dB PSNR and 0.872 SSIM. The relative 1D-to-2D gap barely changes across the two datasets: WM Pooled 2D keeps \textbf{98.7\%} of WM 1D's PSNR on UIEB (19.85 vs.\ 20.12\,dB, $-1.3\%$ drop) and \textbf{99.2\%} of its SSIM (0.865 vs.\ 0.872), matching the \textbf{98.6\%} PSNR retention ($-1.4\%$ drop) on LSUI. HM shows the same stability (98.8\% PSNR retention on UIEB, 19.42 vs.\ 19.66\,dB). Both Regime~B and W-1a (19.78\,dB) also beat U-Shape ViT (18.24\,dB) by $>1.5$\,dB, so orthogonal pooling learns domain-invariant attenuation rather than LSUI-specific color bias.
 	
 	\subsection{Qualitative Visual Analysis}
-	On the coral reef scene (Fig.~\ref{fig:qual}), WM 1D raises PSNR from 12.84\,dB to \textbf{30.19\,dB} ($+4.87$\,dB over 2D) and brings back reef red-orange tones. Crops (Fig.~\ref{fig:details}, top) show 1D scans preserve fine sand ripples, whereas 2D pooling slightly softens off-axis edges. On the turbid lionfish scene, both regimes recover sharp fin spines (25.05 vs.\ 24.66\,dB). On the pelagic open-water scene, WM 1D hits 29.00\,dB / 0.9369 SSIM. RGB histograms (Fig.~\ref{fig:details}, bottom) show red-channel mean rises from 31.4 ($R/B=0.19$) to 118.4 ($R/B=0.82$), close to GT ($R/B=0.83$).
+	On the coral reef scene (Fig.~\ref{fig:qual}), WM 1D raises PSNR from 12.84\,dB to \textbf{30.19\,dB} ($+4.87$\,dB over 2D) and restores reef red-orange tones. Crops (Fig.~\ref{fig:details}, top) show 1D scans keep fine sand ripples sharp, while 2D pooling slightly blurs off-axis edges. On the turbid lionfish scene, both regimes recover crisp fin spines (25.05 vs.\ 24.66\,dB). On the pelagic open-water scene, WM 1D hits 29.00\,dB / 0.9369 SSIM. RGB histograms (Fig.~\ref{fig:details}, bottom) show red-channel mean climbs from 31.4 ($R/B=0.19$) to 118.4 ($R/B=0.82$), close to GT ($R/B=0.83$).
 	
 	\subsection{Ablation Study and Runtime Speedup}
-	Our main goal is to cut training time and VRAM while keeping restoration quality high (Table~\ref{tab:abl}, 25\% LSUI split).
+	We want fast training and low VRAM without giving up image quality (Table~\ref{tab:abl}, 25\% LSUI split).
 	
-	\textbf{Scan vs.\ Attention and VRAM Reduction.} Moving from $L=65{,}536$ unrolled scans to $L=256$ pooled vectors drops peak training VRAM from $>7.2$\,GB to $<2.1$\,GB. In WM, replacing CCOSS with SCA (`W-1a') boosts PSNR to \textbf{24.50\,dB} ($+2.68$\,dB) at \textbf{151.8$\times$} speedup. Channel attention fixes color cast better and faster than cross-channel SSM loops.
+	\textbf{Scan vs.\ Attention and VRAM Reduction.} Moving from $L=65{,}536$ unrolled scans to $L=256$ pooled vectors cuts peak training VRAM from $>7.2$\,GB to $<2.1$\,GB. In WM, replacing CCOSS with SCA (`W-1a') boosts PSNR to \textbf{24.50\,dB} ($+2.68$\,dB) at \textbf{151.8$\times$} speedup. Channel attention fixes color cast better and faster than cross-channel SSM loops.
 	
-	\textbf{Gating and Normalization.} Adaptive gating adds $+0.32$\,dB over SimpleGate. Decoder LN (`H-D2') adds $+0.32$\,dB over BN through steadier feature norms. The RC spatial gate (`H-1b') hits \textbf{22.67\,dB} and removes HM's dark vignette. Swapping SSM for a 1D depthwise conv (`W-R2', 21.82\,dB) hurts SSIM ($0.8156$), so state-space propagation is needed.
+	\textbf{Gating and Normalization.} Adaptive gating adds $+0.32$\,dB over SimpleGate. Decoder LN (`H-D2') adds $+0.32$\,dB over BN because it keeps feature statistics steady. The RC spatial gate (`H-1b') hits \textbf{22.67\,dB} and clears HM's dark vignette. Swapping SSM for a 1D depthwise conv (`W-R2', 21.82\,dB) hurts SSIM ($0.8156$), so state-space propagation is needed.
 	
 	\section{Discussion and Limitations}
-	Regime~B retains 98.6\% of Regime~A's PSNR on LSUI and 98.7\% on UIEB. Its main limit shows up on scenes with diagonal caustics or slanted sunbeams (e.g., pelagic water), where horizontal and vertical pooling slightly blurs off-axis gradients. Even with that trade-off, pure PyTorch execution without custom CUDA builds makes Regime~B easy to deploy on embedded AUVs.
+	Regime~B keeps 98.6\% of Regime~A's PSNR on LSUI and 98.7\% on UIEB. Its main limit shows up on scenes with diagonal caustics or slanted sunbeams (e.g., pelagic water), where horizontal and vertical pooling slightly blurs off-axis gradients. Still, avoiding custom CUDA builds means Regime~B deploys cleanly in standard PyTorch on small AUVs.
 	
 	\newpage
 	\section{Conclusion and Future Work}
-	We evaluated SSM-based UIE on LSUI and UIEB. Dense 1D scanning (\emph{Regime~A}~\cite{wm,hm}) sets a 27.14\,dB ceiling, but unrolling 65{,}536 tokens slows PyTorch training down. Orthogonal row/column pooling (\emph{Regime~B}, $L=256$) reaches \textbf{26.77\,dB PSNR} (98.6\% retention), runs $43.6\times$--$250\times$ faster per epoch, and uses $<2.1$\,GB VRAM. Across 19 ablations, SCA beats CCOSS ($151.8\times$ speedup) and an RC gate removes HM's dark bias. Zero-shot UIEB tests show the 1D-to-2D retention ratio ($\sim$98.7\%) holds across datasets. Next, we will test diagonal projections for oblique caustics.
+	We tested SSM-based UIE models across LSUI and UIEB. Dense 1D scanning (\emph{Regime~A}~\cite{wm,hm}) sets a 27.14\,dB benchmark, but unrolling 65{,}536 tokens slows PyTorch training down. Orthogonal row/column pooling (\emph{Regime~B}, $L=256$) hits \textbf{26.77\,dB PSNR} (98.6\% retention), runs $43.6\times$--$250\times$ faster per epoch, and uses $<2.1$\,GB VRAM. Across 19 ablations, SCA beats CCOSS ($151.8\times$ speedup) and an RC gate clears HM's dark bias. Zero-shot UIEB tests show the 1D-to-2D retention ratio ($\sim$98.7\%) holds across datasets. A natural next step is adding diagonal projections for slanted caustics.
 	
 	\textbf{Reproducibility and Code Release.}
 	Code, training logs, checkpoints for all 19 ablations, and evaluation notebooks are on GitHub~\cite{repo}. The LSUI dataset and benchmark suite are at~\cite{lsui}.
