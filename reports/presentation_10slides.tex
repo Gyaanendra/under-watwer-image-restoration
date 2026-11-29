@@ -1,0 +1,425 @@
+\documentclass[aspectratio=169,10pt,notheorems]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\graphicspath{{figures/}}
+
+% Deep-Ocean Academic Color Palette
+\definecolor{DeepNavy}{RGB}{11, 37, 69}
+\definecolor{OceanBlue}{RGB}{19, 64, 116}
+\definecolor{AquaAccent}{RGB}{29, 111, 165}
+\definecolor{SoftMint}{RGB}{238, 244, 248}
+\definecolor{BestRed}{RGB}{195, 30, 30}
+\definecolor{SecondBlue}{RGB}{25, 65, 190}
+\definecolor{DarkText}{RGB}{30, 35, 45}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\setbeamercolor{palette primary}{bg=DeepNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=OceanBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=AquaAccent,fg=white}
+\setbeamercolor{structure}{fg=OceanBlue}
+\setbeamercolor{frametitle}{bg=DeepNavy,fg=white}
+\setbeamercolor{title}{bg=DeepNavy,fg=white}
+\setbeamercolor{block title}{bg=OceanBlue,fg=white}
+\setbeamercolor{block body}{bg=SoftMint,fg=DarkText}
+\setbeamercolor{block title alerted}{bg=BestRed,fg=white}
+\setbeamercolor{block body alerted}{bg=SoftMint,fg=DarkText}
+\setbeamercolor{normal text}{fg=DarkText}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.42\paperwidth,ht=2.4ex,dp=1ex,leftskip=1.5ex]{author in head/foot}%
+    \usebeamerfont{author in head/foot}Prakash, Gupta, Arora --- Bennett University
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.43\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}Decoupled State-Space Scanning for UIE
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.4ex,dp=1ex,rightskip=1.5ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\newcommand{\psnrmm}{\mathrm{PSNR}_{\mathrm{mm}}}
+\newcommand{\bestv}[1]{\textcolor{BestRed}{\textbf{#1}}}
+\newcommand{\secondv}[1]{\textcolor{SecondBlue}{\textbf{#1}}}
+
+\title[Decoupled State-Space Scanning for UIE]{Decoupled State-Space Scanning for\\Underwater Image Enhancement}
+\author[Prakash, Gupta, Arora]{%
+  \textbf{Gyanendra Prakash} (S24CSEU0771) \quad
+  \textbf{Ankit Gupta} (S24CSEU1062) \quad
+  \textbf{Arnav Arora} (S24CSEU1068)
+}
+\institute[Bennett University]{%
+  Department of Computer Science and Engineering\\
+  Bennett University, Greater Noida, India\\[4pt]
+  \texttt{\small gyaanendrap@gmail.com \ |\ ankitgupta28922@gmail.com \ |\ arnavarora539@gmail.com}
+}
+\date{November 2026}
+
+\begin{document}
+
+% =========================================================================
+% SLIDE 1: Title and Team Members
+% =========================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% =========================================================================
+% SLIDE 2: Motivation and Background of the Study
+% =========================================================================
+\begin{frame}{Motivation and Background of the Study}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Subsea Optical Degradation (Jaffe--McGlamery Model)}
+        \vspace{2pt}
+        \[
+          I_c(x) = J_c(x)t_c(x) + B_c\bigl(1 - t_c(x)\bigr), \quad t_c(x) = e^{-\beta_c d(x)}
+        \]
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item \textbf{Wavelength Attenuation:} Red light (650--700\,nm) dies within 3--5\,m; scenes turn cyan-blue with low contrast.
+          \item \textbf{Backscatter \& Marine Snow:} Suspended particles add veiling haze and high-frequency noise.
+          \item \textbf{AUV Demand:} Autonomous underwater vehicles (AUVs) require fast, reliable UIE for navigation and seafloor mapping.
+        \end{itemize}
+      \end{block}
+      \vspace{4pt}
+      \begin{alertblock}{The Core Engineering Bottleneck}
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Mamba SSMs are 1D causal recurrences.
+          \item Flattening a $256\times256$ map along 4 scan paths yields $L=\mathbf{65{,}536}$ tokens.
+          \item In eager PyTorch (without fused CUDA kernels), training took \textbf{22{,}780\,s ($\sim$6.33\,h) per epoch} on an RTX 4060 GPU.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Research Question}
+        Can simple orthogonal 1D row and column projections model subsea light attenuation without pixel-by-pixel serialization?
+      \end{block}
+      \vspace{4pt}
+      \centering
+      \begin{tikzpicture}[
+        box/.style={draw=OceanBlue, fill=SoftMint, rounded corners=3pt, minimum width=5.6cm, minimum height=0.85cm, align=center, font=\footnotesize},
+        arr/.style={-{Stealth[length=2.5mm]}, thick, OceanBlue}
+      ]
+        \node[box] (in) {\textbf{Raw Subsea Frame} ($256\times256$)\\Red attenuation + backscatter};
+        \node[box, below=0.45cm of in, draw=BestRed, fill=red!6] (r1) {\textbf{Dense 1D Scan (Regime A)}\\$L=65{,}536$ steps $\rightarrow$ 6.33\,h/epoch, 7.2\,GB VRAM};
+        \node[box, below=0.45cm of r1, draw=SecondBlue, fill=blue!6] (r2) {\textbf{Orthogonal 2D Pooling (Regime B)}\\$L=256$ steps $\rightarrow$ \textbf{43.6$\times$--250$\times$ faster}, $<$2.1\,GB};
+        \draw[arr] (in) -- (r1);
+        \draw[arr] (r1) -- node[right, font=\scriptsize\bfseries, text=OceanBlue]{$256\times$ shorter} (r2);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 3: Literature Review / Related Work
+% =========================================================================
+\begin{frame}{Literature Review and Related Work}
+  \begin{table}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{@{}p{2.7cm}p{3.4cm}p{3.5cm}p{3.8cm}@{}}
+      \toprule
+      \textbf{Paradigm} & \textbf{Representative Methods} & \textbf{Strengths} & \textbf{Limitations} \\
+      \midrule
+      \textbf{Physics-Based Priors} & UDCP, Sea-thru & Zero training data; interpretable optical inversion & Handcrafted priors fail under varying turbidity \\
+      \textbf{CNNs \& GANs} & U-GAN [8], FUnIE-GAN [9], CE-VAE [7] & Fast inference on edge hardware & Small local receptive fields miss uneven global illumination \\
+      \textbf{Vision Transformers (ViTs)} & U-Shape Transformer [6] & Global self-attention across full image & Quadratic $\mathcal{O}(N^2)$ cost; heavy for embedded AUVs \\
+      \textbf{Visual SSMs (Mamba)} & Mamba [3], VMamba [5], Vision Mamba [4] & Linear $\mathcal{O}(N)$ scaling; long-range context & Requires 1D serialization of 2D feature grids \\
+      \textbf{Underwater SSM Baselines} & \textbf{WaterMamba} [1] (SOSS+CCOSS), \textbf{Hero-Mamba} [2] (Spatial+FFT+Prior) & State-of-the-art PSNR/SSIM on LSUI \& UIEB & Presumes custom CUDA kernels; unrolling overhead unmeasured \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{4pt}
+  \begin{block}{Identified Research Gap}
+    Prior underwater Mamba papers [1, 2] report inconsistent LSUI baselines (23.46\,dB vs.\ 25.80\,dB) and rely on custom CUDA builds without evaluating whether dense 65{,}536-token unrolling is actually needed for color restoration.
+  \end{block}
+\end{frame}
+
+% =========================================================================
+% SLIDE 4: Proposed Methodology (Block Diagram + Explanation)
+% =========================================================================
+\begin{frame}{Proposed Methodology: Decoupled Two-Regime Framework}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.3cm and 0.55cm,
+    blk/.style={draw=DeepNavy, fill=SoftMint, rounded corners=3pt, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    hi/.style={draw=OceanBlue, fill=blue!8, rounded corners=3pt, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    base/.style={draw=BestRed, fill=red!7, rounded corners=3pt, minimum height=0.68cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, DeepNavy}
+  ]
+    \node[blk] (feat) {\textbf{Feature Map}\\$X \in \mathbb{R}^{C \times H \times W}$};
+
+    % Regime A top
+    \node[base, above right=0.18cm and 0.85cm of feat] (flat) {4-Way Flatten\\($L = HW = 65{,}536$)};
+    \node[base, right=0.55cm of flat] (cuda) {1D Selective Scan\\(Native CUDA S6)};
+    \node[base, right=0.55cm of cuda] (outA) {\textbf{Regime A Output}\\(Empirical Ceiling)};
+
+    % Regime B bottom
+    \node[hi, below right=0.08cm and 0.85cm of feat] (pool) {Orthogonal Mean Pool\\$\mu_{\mathrm{r}}(h)$ ($L=H$), $\mu_{\mathrm{c}}(w)$ ($L=W$)};
+    \node[hi, right=0.55cm of pool] (ssmB) {Dual 1D SSM Scans\\($256+256=512$ steps)};
+    \node[hi, right=0.55cm of ssmB] (gate) {Broadcast + Sigmoid Gate\\$\hat{Y} = X \odot \sigma(\mathrm{Exp}(Y_{\mathrm{r}})+\mathrm{Exp}(Y_{\mathrm{c}}))$};
+
+    \draw[arr] (feat.east) -- ++(0.28,0) |- (flat.west);
+    \draw[arr] (flat) -- (cuda);
+    \draw[arr] (cuda) -- (outA);
+
+    \draw[arr] (feat.east) -- ++(0.28,0) |- (pool.west);
+    \draw[arr] (pool) -- (ssmB);
+    \draw[arr] (ssmB) -- (gate);
+  \end{tikzpicture}
+
+  \vspace{3pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Why Orthogonal Pooling Works (3 Reasons)}
+        \footnotesize
+        \begin{enumerate}\setlength\itemsep{1.5pt}
+          \item \textbf{Pure PyTorch Speed:} Short 256-step loops train without custom CUDA builds, fitting edge hardware.
+          \item \textbf{Physical Depth Bias:} Row means track vertical sunlight attenuation; column means track strobe falloff.
+          \item \textbf{Noise Damping:} Spatial averaging suppresses high-frequency marine snow.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{19-Model Modular Ablation Innovations}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{1.5pt}
+          \item \textbf{W-1a (SCA):} Replaces WaterMamba's CCOSS scan with Simplified Channel Attention $X \odot \mathrm{Conv}_{1\times1}(\mathrm{GAP}(X))$.
+          \item \textbf{H-1b (RC Gate):} Row-Column spatial gate $\sigma(\mathrm{Conv}_H(\mu_{\mathrm{r}}) + \mathrm{Conv}_W(\mu_{\mathrm{c}}))$ cures Hero-Mamba's dark bias.
+          \item \textbf{FP32 SSIM:} Prevents catastrophic variance cancellation under BF16.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 5: Dataset Description & Repository Links
+% =========================================================================
+\begin{frame}{Dataset Description and Open-Source Artifacts}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{LSUI Benchmark (In-Domain Training \& Test)}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{Size:} 4,279 real underwater image pairs [6, 17].
+          \item \textbf{Split:} 3,423 Train / 427 Val / 429 Test.
+          \item \textbf{Ablation Split:} Controlled 25\% training subset for all 19 ablation variants.
+          \item \textbf{Setup:} $256\times256$ crops, AdamW ($\beta_1=0.9, \beta_2=0.999$, wd $10^{-4}$), cosine LR ($10^{-4}\to10^{-6}$), batch size 2 on RTX 4060 GPU.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{UIEB Benchmark (Zero-Shot Cross-Dataset)}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{Size:} 890 real underwater scenes.
+          \item \textbf{Protocol:} Tested directly using LSUI-trained weights with \textbf{no fine-tuning} to verify domain-invariant generalization.
+          \item \textbf{Metrics:} PSNR, SSIM, LPIPS, Mean-Matched PSNR ($\psnrmm$), UIQM, UCIQE, VRAM, and latency.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{3pt}
+  \begin{block}{Dataset and GitHub Repository Links}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{2pt}
+      \item \textbf{GitHub Repository (Code, Logs, Checkpoints, Notebooks):} \url{https://github.com/Gyaanendra/under-watwer-image-restoration} [16]
+      \item \textbf{LSUI Dataset \& Evaluation Suite:} \url{https://lintaopeng.github.io/code/} [17]
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% =========================================================================
+% SLIDE 6: Experimental Results (Quantitative Overview - LSUI)
+% =========================================================================
+\begin{frame}{Experimental Results I: Quantitative Benchmark on LSUI}
+  \centering
+  \includegraphics[width=0.80\textwidth]{final_grand_benchmark_overview.png}
+  \vspace{2pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Regime A vs.\ Regime B (429 LSUI Test Pairs)}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{WaterMamba 1D (Regime A):} \textbf{27.14\,dB} PSNR / \textbf{0.9132} SSIM ($+3.68$\,dB over prior published 23.46\,dB [2]).
+          \item \textbf{WaterMamba 2D (Regime B):} \textbf{26.77\,dB} PSNR (\textbf{98.6\%} retention) / \textbf{0.9080} SSIM; VRAM cut \textbf{7.2\,GB $\rightarrow$ 2.1\,GB}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Hero-Mamba Luminance Offset Discovery}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{Hero-Mamba 1D:} 24.33\,dB raw PSNR vs.\ \textbf{27.46\,dB} $\psnrmm$ ($+3.13$\,dB gap).
+          \item Confirms sharp structural edges; lower raw PSNR stems from a global brightness shift in empirical background-light estimation.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 7: Experimental Results (Qualitative & Spectral Analysis)
+% =========================================================================
+\begin{frame}{Experimental Results II: Qualitative \& Spectral Analysis}
+  \centering
+  \includegraphics[width=0.72\textwidth]{final_real_image_comparisons.png}
+
+  \vspace{3pt}
+  \includegraphics[width=0.70\textwidth]{final_detail_analysis.png}
+
+  \vspace{3pt}
+  \begin{minipage}{0.95\textwidth}
+    \scriptsize \textbf{Key Visual Findings:} On the coral reef scene, WM 1D lifts PSNR from 12.84\,dB to \textbf{30.19\,dB}, restoring red-channel mean from 31.4 ($R/B=0.19$) to 118.4 ($R/B=0.82$, matching GT $0.83$). Both regimes recover sharp lionfish fin spines (25.05 vs.\ 24.66\,dB), while 2D pooling slightly softens off-axis sand ripples.
+  \end{minipage}
+\end{frame}
+
+% =========================================================================
+% SLIDE 8: Experimental Results (Ablations & Cross-Dataset UIEB)
+% =========================================================================
+\begin{frame}{Experimental Results III: Ablations \& Cross-Dataset UIEB}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \textbf{\footnotesize Table A: 19-Model Ablation Highlights (25\% LSUI Split)}
+      \vspace{2pt}
+      \scriptsize
+      \setlength{\tabcolsep}{3.5pt}
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{@{}llcccc@{}}
+        \toprule
+        \textbf{Variant} & \textbf{Change} & \textbf{s/ep$\downarrow$} & \textbf{Speedup} & \textbf{VRAM} & \textbf{PSNR} \\
+        \midrule
+        W-R0 & 1D Unrolled PyTorch & 22{,}780 & $1.0\times$ & 7.2 & 22.37 \\
+        W-R1 & 2D Spatial Pool Only & 523 & $43.6\times$ & \bestv{2.1} & 21.82 \\
+        \textbf{W-1a} & \textbf{SCA (No CCOSS)} & \bestv{150} & \bestv{151.8$\times$} & \bestv{2.1} & \bestv{24.50} \\
+        W-R2 & 1D Conv (No SSM) & 462 & $49.3\times$ & \bestv{2.1} & 21.82 \\
+        \midrule
+        H-R0 & 1D Unrolled PyTorch & 18{,}500 & $1.0\times$ & 5.8 & 22.35 \\
+        \textbf{H-R1} & \textbf{2D Spatial Pool Only} & \bestv{74} & \bestv{250.0$\times$} & \bestv{1.8} & 22.10 \\
+        \textbf{H-1b} & \textbf{RC Spatial Gate} & 139 & $133.1\times$ & \bestv{1.8} & \bestv{22.67} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{4pt}
+      \begin{itemize}\setlength\itemsep{1.5pt}
+        \scriptsize
+        \item \textbf{W-1a (SCA)} runs inference in \textbf{64.8\,ms}; \textbf{H-1b (RC Gate)} hits \textbf{32.6\,ms (30.7\,FPS)} in plain PyTorch.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{\footnotesize Table B: Zero-Shot UIEB Generalization}
+      \vspace{2pt}
+      \scriptsize
+      \setlength{\tabcolsep}{3.5pt}
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{@{}llccc@{}}
+        \toprule
+        \textbf{Category} & \textbf{Model} & \textbf{PSNR} & \textbf{SSIM} & \textbf{UIQM} \\
+        \midrule
+        Prior & U-Shape ViT & 18.24 & 0.812 & 2.45 \\
+        & FUnIE-GAN & 17.80 & 0.785 & 2.21 \\
+        \midrule
+        1D Base & WM (1D Scan) & \textbf{20.12} & \textbf{0.872} & \textbf{2.88} \\
+        & HM (1D Scan) & 19.66 & 0.868 & 2.76 \\
+        \midrule
+        Regime B & \textbf{WM (Pooled 2D)} & \bestv{19.85} & \bestv{0.865} & \bestv{2.82} \\
+        & \textbf{HM (Pooled 2D)} & 19.42 & 0.858 & 2.71 \\
+        Ablation & \textbf{W-1a (SCA)} & \secondv{19.78} & \secondv{0.864} & \secondv{2.80} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{4pt}
+      \begin{block}{\footnotesize Consistent Cross-Dataset Theory}
+        \scriptsize
+        WM Pooled 2D keeps \textbf{98.7\%} of WM 1D PSNR on UIEB ($-1.3\%$ drop), matching \textbf{98.6\%} on LSUI ($-1.4\%$ drop).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 9: Conclusion and Future Scope
+% =========================================================================
+\begin{frame}{Conclusion and Future Scope}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Key Conclusions}
+        \begin{itemize}\setlength\itemsep{4pt}
+          \item \textbf{Massive Speedup, Minimal Loss:} Orthogonal pooling (Regime B, $L=256$) keeps \textbf{98.6\%--98.7\%} of dense 1D PSNR across LSUI and UIEB while training \textbf{43.6$\times$--250$\times$ faster} in plain PyTorch.
+          \item \textbf{Low Memory Footprint:} Peak training VRAM drops from $>7.2$\,GB to \textbf{$<$2.1\,GB}.
+          \item \textbf{Better Modular Blocks:} SCA outperforms CCOSS ($151.8\times$ speedup), and an RC spatial gate removes Hero-Mamba's dark bias.
+          \item \textbf{Real-Time Edge Inference:} \textbf{H-1b} reaches \textbf{32.6\,ms (30.7\,FPS)} without custom CUDA.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Limitations \& Future Scope}
+        \begin{itemize}\setlength\itemsep{4pt}
+          \item \textbf{Diagonal Projections:} Add $45^\circ / 135^\circ$ directional pooling to preserve slanted caustics and oblique sunbeams.
+          \item \textbf{Embedded AUV Deployment:} Export quantized FP16/INT8 TensorRT \& ONNX engines for Jetson/Orin onboard inference.
+          \item \textbf{Temporal Video Consistency:} Extend orthogonal state-space pooling to multi-frame underwater video streams.
+          \item \textbf{Joint Color Constancy:} Train end-to-end illuminant estimators to eliminate global brightness offsets.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 10: References
+% =========================================================================
+\begin{frame}{References}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \begin{enumerate}\setlength\itemsep{2.5pt}
+        \item[ {[1]} ] M.~Guan \emph{et al.}, ``WaterMamba: Visual state space model for underwater image enhancement,'' arXiv:2405.08419, 2024.
+        \item[ {[2]} ] T.~Pokuri and S.~Rai, ``Hero-Mamba: Mamba-based dual domain learning for underwater image enhancement,'' arXiv:2604.16266, 2026.
+        \item[ {[3]} ] A.~Gu and T.~Dao, ``Mamba: Linear-time sequence modeling with selective state spaces,'' arXiv:2312.00752, 2024.
+        \item[ {[4]} ] L.~Zhu \emph{et al.}, ``Vision Mamba: Efficient visual representation learning with bidirectional SSM,'' \emph{ICML}, 2024.
+        \item[ {[5]} ] Y.~Liu \emph{et al.}, ``VMamba: Visual state space model,'' arXiv:2401.10166, 2024.
+        \item[ {[6]} ] L.~Peng \emph{et al.}, ``U-shape transformer for underwater image enhancement,'' \emph{IEEE TIP}, vol.~32, pp.~3066--3079, 2023.
+        \item[ {[7]} ] R.~Pucci and N.~Martinel, ``CE-VAE: Capsule enhanced VAE for underwater image enhancement,'' arXiv:2406.01294, 2024.
+        \item[ {[8]} ] C.~Fabbri \emph{et al.}, ``Enhancing underwater imagery using GANs,'' \emph{IEEE ICRA}, 2018.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \scriptsize
+      \begin{enumerate}\setlength\itemsep{2.5pt}
+        \item[ {[9]} ] M.~J.~Islam \emph{et al.}, ``Fast underwater image enhancement for improved visual perception,'' \emph{IEEE RA-L}, 2020.
+        \item[ {[10]} ] L.~Chen \emph{et al.}, ``Simple baselines for image restoration,'' \emph{ECCV}, pp.~17--33, 2022.
+        \item[ {[11]} ] B.~L.~McGlamery, ``A computer model for underwater camera systems,'' \emph{SPIE Ocean Optics VI}, 1980.
+        \item[ {[12]} ] J.~S.~Jaffe, ``Computer modeling and design of optimal underwater imaging systems,'' \emph{IEEE JOE}, 1990.
+        \item[ {[13]} ] Z.~Wang \emph{et al.}, ``Image quality assessment: From error visibility to SSIM,'' \emph{IEEE TIP}, 2004.
+        \item[ {[14]} ] R.~Zhang \emph{et al.}, ``Unreasonable effectiveness of deep features as a perceptual metric,'' \emph{CVPR}, 2018.
+        \item[ {[15]} ] I.~Loshchilov and F.~Hutter, ``Decoupled weight decay regularization,'' \emph{ICLR}, 2019.
+        \item[ {[16]} ] G.~Prakash, A.~Gupta, A.~Arora, GitHub: \url{https://github.com/Gyaanendra/under-watwer-image-restoration}
+        \item[ {[17]} ] L.~Peng, LSUI Benchmark: \url{https://lintaopeng.github.io/code/}
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
