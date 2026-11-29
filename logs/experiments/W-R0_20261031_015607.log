@@ -1,0 +1,12 @@
+================================================================================
+ EXPERIMENT RUNNER: W-R0 [Group D]
+ Timestamp:  2026-10-31 01:56:07
+ Log File:   logs/experiments\W-R0_20261031_015607.log
+ Model:      wm | Scan: full | Attn: none | Act: base
+ Resolution: 64x64 | Subset: 25% | Epochs: 5 | Batch: 1
+================================================================================
+Compute Device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+Model Parameters: 15.175 M
+Loaded 855 pairs for split 'train' from LSUI
+Loaded 100 pairs for split 'val' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 1605.4 MB (1.57 GB)

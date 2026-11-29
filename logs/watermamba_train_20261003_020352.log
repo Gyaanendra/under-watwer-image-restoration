@@ -1,0 +1,31 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 02:03:52
+ Log File:  E:\sem5_project\logs\watermamba_train_20261003_020352.log
+================================================================================
+Command line arguments: {'dim': 32, 'img_size': 256, 'blocks': 1, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'epochs': 1, 'batch_size': 2, 'lr': 0.0001, 'num_workers': 0, 'checkpoint_dir': 'checkpoints/watermamba', 'resume_checkpoint': None, 'log_dir': 'logs', 'save_every': 5, 'log_interval': 10, 'max_samples': 4, 'max_val_batches': 2, 'cpu': False}
+
+================================================================================
+ STARTING WATERMAMBA TRAINING
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Scan Mode:      auto (using 2D scan: True)
+ Resolution:     256x256
+ Base Dim:       32
+ Batch Size:     2
+ Learning Rate:  0.0001
+ Epochs:         1
+================================================================================
+ Model parameters: 9.929 M
+Loaded 4 pairs for split 'train' from LSUI
+Loaded 4 pairs for split 'val' from LSUI
+[Epoch 001/001] Batch 0002/0002 | Loss: 0.13161 (Avg: 0.17794) | Speed: 0.28 batch/s
+--> [Epoch 001/001 Completed in 9.4s] Train Loss: 0.17794 | Val Loss: 0.15294 | Val PSNR: 14.76 dB | Val SSIM: 0.4717 | LR: 1.000000e-06
+    [* BEST MODEL SAVED] New best PSNR: 14.76 dB -> checkpoints/watermamba\watermamba_best.pth
+    [Checkpoint Saved] -> checkpoints/watermamba\watermamba_epoch_001.pth
+
+ Training Complete!
+ Best Validation PSNR: 14.76 dB
+ Best Checkpoint:     E:\sem5_project\checkpoints\watermamba\watermamba_best.pth
+
+[Done] Training finished. Full logs saved at: E:\sem5_project\logs\watermamba_train_20261003_020352.log

@@ -1,0 +1,64 @@
+================================================================================
+ WaterMamba Logger initialized
+ Timestamp: 2026-10-02 16:33:04
+ Log File:  E:\sem5_project\logs\watermamba_smoke_test_20261002_163304.log
+================================================================================
+
+================================================================================
+ WATERMAMBA SCRATCH SMOKE TEST
+ Device:         cuda
+ Fast SSM Mamba: False
+================================================================================
+
+[1/2] Running mini-training (32x32, 2 epochs)...
+
+================================================================================
+ STARTING WATERMAMBA TRAINING
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Resolution:     32x32
+ Base Dim:       16
+ Batch Size:     2
+ Learning Rate:  0.0001
+ Epochs:         2
+================================================================================
+ Model initialized. Total parameters: 2.531 M
+Loaded 4 pairs for split 'train' from LSUI
+Loaded 4 pairs for split 'val' from LSUI
+[Epoch 001/002] Batch 0002/0002 | Loss: 0.17075 (Avg: 0.13055) | Speed: 0.28 batch/s
+--> [Epoch 001/002 Completed in 9.2s] Train Loss: 0.13055 | Val Loss: 0.13202 | Val PSNR: 16.35 dB | Val SSIM: 0.6199 | LR: 5.050000e-05
+    [* BEST MODEL SAVED] New best PSNR: 16.35 dB -> checkpoints/watermamba\watermamba_best.pth
+[Epoch 002/002] Batch 0002/0002 | Loss: 0.15692 (Avg: 0.11648) | Speed: 0.40 batch/s
+--> [Epoch 002/002 Completed in 6.1s] Train Loss: 0.11648 | Val Loss: 0.12653 | Val PSNR: 16.67 dB | Val SSIM: 0.6406 | LR: 1.000000e-06
+    [* BEST MODEL SAVED] New best PSNR: 16.67 dB -> checkpoints/watermamba\watermamba_best.pth
+    [Checkpoint Saved] -> checkpoints/watermamba\watermamba_epoch_002.pth
+
+ Training Complete!
+ Best Validation PSNR: 16.67 dB
+
+[2/2] Running test evaluation with generated checkpoint...
+
+================================================================================
+ STARTING WATERMAMBA TESTING & EVALUATION
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Results Folder: E:\sem5_project\results\watermamba
+================================================================================
+ Loading weights from: checkpoints/watermamba\watermamba_best.pth
+ Weights loaded successfully.
+Loaded 4 pairs for split 'test' from LSUI
+
+--- Running Inference & Evaluation on Test Set ---
+Sample 0004/0004 | PSNR: 13.57 dB | SSIM: 0.5736 | Latency: 417.1 ms
+
+================================================================================
+ WATERMAMBA TEST RESULTS SUMMARY
+ Total Test Images:  4
+ Average PSNR:       17.46 dB
+ Average SSIM:       0.7282
+ Average Latency:    438.83 ms per image
+ Visual Outputs:     E:\sem5_project\results\watermamba\visual_comparisons
+================================================================================
+
+
+[DONE] Smoke test passed! Metrics: PSNR=17.46dB, SSIM=0.7282
+Full logs saved at: E:\sem5_project\logs\watermamba_smoke_test_20261002_163304.log

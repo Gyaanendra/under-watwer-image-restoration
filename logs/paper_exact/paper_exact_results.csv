@@ -1,0 +1,3 @@
+model,label,paper_ref,params_M,best_epoch,total_hours,best_val_psnr,best_val_ssim,test_psnr,test_psnr_mm,test_ssim,test_latency_ms,test_images
+wm,watermamba_paper,WaterMamba (arXiv:2405.08419) | 1D 4-Way SOSS + CCOSS + MSFFN + L1,9.929,10,7.609,27.2739,0.9136,27.1358,29.6689,0.9132,215.52,429
+hm,heromamba_paper,Hero-Mamba (arXiv:2404.16266) | 1D 4-Way SS2D + FFT + Prior + HeroLoss,3.368,5,2.176,7.7318,0.1141,7.7288,8.017,0.116,93.68,429

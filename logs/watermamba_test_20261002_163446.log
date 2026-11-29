@@ -1,0 +1,31 @@
+================================================================================
+ WaterMamba Testing Logger initialized
+ Timestamp: 2026-10-02 16:34:46
+ Log File:  E:\sem5_project\logs\watermamba_test_20261002_163446.log
+================================================================================
+Command line arguments: {'checkpoint': 'checkpoints/watermamba/watermamba_best.pth', 'dim': 16, 'img_size': 32, 'blocks': 1, 'data_dir': 'dataset/LSUI', 'splits_csv': 'dataset/LSUI/lsui_splits.csv', 'results_dir': 'results/watermamba', 'log_dir': 'logs', 'num_visuals': 2, 'max_samples': 2, 'cpu': False}
+
+================================================================================
+ STARTING WATERMAMBA TESTING & EVALUATION
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:     32x32
+ Results Folder: E:\sem5_project\results\watermamba
+================================================================================
+ Loading checkpoint weights from: checkpoints/watermamba/watermamba_best.pth
+ Model weights loaded successfully.
+Loaded 2 test pairs from LSUI
+
+--- Running Inference on Test Dataset ---
+Sample 0002/0002 | PSNR: 9.48 dB | SSIM: 0.4024 | Latency: 659.9 ms
+
+================================================================================
+ WATERMAMBA TEST RESULTS SUMMARY
+ Total Test Images:  2
+ Average PSNR:       10.74 dB
+ Average SSIM:       0.4329
+ Average Latency:    1166.12 ms per image
+ Visual Outputs:     E:\sem5_project\results\watermamba\visual_comparisons
+================================================================================
+
+
+[Done] Testing finished. Full logs saved at: E:\sem5_project\logs\watermamba_test_20261002_163446.log

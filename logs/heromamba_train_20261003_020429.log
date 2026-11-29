@@ -1,0 +1,31 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 02:04:29
+ Log File:  E:\sem5_project\logs\heromamba_train_20261003_020429.log
+================================================================================
+Command line arguments: {'base_dim': 32, 'img_size': 256, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'epochs': 1, 'batch_size': 2, 'lr': 0.0001, 'num_workers': 0, 'alpha': 0.3, 'beta': 0.8, 'gamma': 0.1, 'no_vgg': True, 'checkpoint_dir': 'checkpoints/heromamba', 'resume_checkpoint': None, 'log_dir': 'logs', 'save_every': 5, 'log_interval': 10, 'max_samples': 4, 'max_val_batches': 2, 'cpu': False}
+
+================================================================================
+ STARTING HERO-MAMBA TRAINING
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Scan Mode:      auto (using 2D scan: True)
+ Resolution:     256x256
+ Dims:           (32, 64, 128, 256)
+ Batch Size:     2
+ Learning Rate:  0.0001
+ Epochs:         1
+================================================================================
+ Model parameters: 3.368 M
+Loaded 4 pairs for split 'train' from LSUI
+Loaded 4 pairs for split 'val' from LSUI
+[Epoch 001/001] Batch 0002/0002 | HeroLoss: 0.34648 (Avg: 0.40186) | Speed: 0.34 batch/s
+--> [Epoch 001/001 Completed in 8.3s] Train Loss: 0.40186 | Val Loss: 0.19936 | Val PSNR: 14.24 dB | Val SSIM: 0.8147 | LR: 0.000001
+    *** NEW BEST PSNR: 14.24 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+    [Checkpoint Saved] -> checkpoints/heromamba\heromamba_epoch_001.pth
+
+ Training Complete!
+ Best Validation PSNR: 14.24 dB
+ Best Checkpoint:     E:\sem5_project\checkpoints\heromamba\heromamba_best.pth
+
+[Done] Training finished. Full logs saved at: E:\sem5_project\logs\heromamba_train_20261003_020429.log

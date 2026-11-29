@@ -1,0 +1,73 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 10:08:49
+ Log File:  E:\sem5_project\logs\watermamba_test_20261003_100849.log
+================================================================================
+Command line arguments: {'checkpoint': 'checkpoints/watermamba/watermamba_best.pth', 'dim': 32, 'img_size': 256, 'blocks': 1, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'results_dir': 'results/watermamba', 'log_dir': 'logs', 'num_visuals': 20, 'max_samples': None, 'cpu': False}
+Loading checkpoint weights from: checkpoints/watermamba/watermamba_best.pth
+Model weights loaded successfully.
+
+================================================================================
+ STARTING WATERMAMBA TESTING & EVALUATION
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:     256x256
+ Results Folder: E:\sem5_project\results\watermamba
+================================================================================
+Loaded 429 pairs for split 'test' from LSUI
+
+--- Running Inference on Test Dataset ---
+Sample 0010/0429 | PSNR: 29.66 dB | SSIM: 0.9346 | Latency: 626.0 ms
+Sample 0020/0429 | PSNR: 22.10 dB | SSIM: 0.8549 | Latency: 1195.8 ms
+Sample 0030/0429 | PSNR: 29.04 dB | SSIM: 0.8859 | Latency: 1258.8 ms
+Sample 0040/0429 | PSNR: 26.95 dB | SSIM: 0.8418 | Latency: 1355.1 ms
+Sample 0050/0429 | PSNR: 25.35 dB | SSIM: 0.8998 | Latency: 1051.3 ms
+Sample 0060/0429 | PSNR: 25.66 dB | SSIM: 0.9682 | Latency: 1200.7 ms
+Sample 0070/0429 | PSNR: 23.96 dB | SSIM: 0.7642 | Latency: 1106.4 ms
+Sample 0080/0429 | PSNR: 26.76 dB | SSIM: 0.9540 | Latency: 1266.8 ms
+Sample 0090/0429 | PSNR: 26.48 dB | SSIM: 0.8651 | Latency: 1279.3 ms
+Sample 0100/0429 | PSNR: 25.31 dB | SSIM: 0.8779 | Latency: 1163.7 ms
+Sample 0110/0429 | PSNR: 20.58 dB | SSIM: 0.7908 | Latency: 1277.4 ms
+Sample 0120/0429 | PSNR: 27.82 dB | SSIM: 0.9489 | Latency: 1060.3 ms
+Sample 0130/0429 | PSNR: 24.05 dB | SSIM: 0.7607 | Latency: 1244.5 ms
+Sample 0140/0429 | PSNR: 15.66 dB | SSIM: 0.8610 | Latency: 1268.8 ms
+Sample 0150/0429 | PSNR: 24.33 dB | SSIM: 0.9002 | Latency: 603.0 ms
+Sample 0160/0429 | PSNR: 23.14 dB | SSIM: 0.9424 | Latency: 622.2 ms
+Sample 0170/0429 | PSNR: 14.19 dB | SSIM: 0.8356 | Latency: 618.7 ms
+Sample 0180/0429 | PSNR: 31.79 dB | SSIM: 0.9643 | Latency: 638.1 ms
+Sample 0190/0429 | PSNR: 31.42 dB | SSIM: 0.9505 | Latency: 599.1 ms
+Sample 0200/0429 | PSNR: 28.48 dB | SSIM: 0.9117 | Latency: 621.3 ms
+Sample 0210/0429 | PSNR: 25.08 dB | SSIM: 0.8920 | Latency: 598.8 ms
+Sample 0220/0429 | PSNR: 29.63 dB | SSIM: 0.9590 | Latency: 551.9 ms
+Sample 0230/0429 | PSNR: 24.15 dB | SSIM: 0.9265 | Latency: 625.3 ms
+Sample 0240/0429 | PSNR: 26.63 dB | SSIM: 0.9346 | Latency: 582.5 ms
+Sample 0250/0429 | PSNR: 28.44 dB | SSIM: 0.9129 | Latency: 533.5 ms
+Sample 0260/0429 | PSNR: 27.67 dB | SSIM: 0.8578 | Latency: 565.4 ms
+Sample 0270/0429 | PSNR: 29.84 dB | SSIM: 0.8858 | Latency: 617.9 ms
+Sample 0280/0429 | PSNR: 27.93 dB | SSIM: 0.9234 | Latency: 680.3 ms
+Sample 0290/0429 | PSNR: 25.47 dB | SSIM: 0.8437 | Latency: 604.2 ms
+Sample 0300/0429 | PSNR: 26.94 dB | SSIM: 0.9019 | Latency: 569.4 ms
+Sample 0310/0429 | PSNR: 30.24 dB | SSIM: 0.7458 | Latency: 1369.8 ms
+Sample 0320/0429 | PSNR: 28.91 dB | SSIM: 0.9458 | Latency: 639.7 ms
+Sample 0330/0429 | PSNR: 31.54 dB | SSIM: 0.9557 | Latency: 622.9 ms
+Sample 0340/0429 | PSNR: 31.51 dB | SSIM: 0.9697 | Latency: 603.1 ms
+Sample 0350/0429 | PSNR: 31.23 dB | SSIM: 0.9328 | Latency: 596.7 ms
+Sample 0360/0429 | PSNR: 28.32 dB | SSIM: 0.9607 | Latency: 627.8 ms
+Sample 0370/0429 | PSNR: 27.50 dB | SSIM: 0.8871 | Latency: 580.3 ms
+Sample 0380/0429 | PSNR: 27.16 dB | SSIM: 0.8724 | Latency: 607.2 ms
+Sample 0390/0429 | PSNR: 24.32 dB | SSIM: 0.8877 | Latency: 624.6 ms
+Sample 0400/0429 | PSNR: 27.35 dB | SSIM: 0.9132 | Latency: 611.1 ms
+Sample 0410/0429 | PSNR: 27.87 dB | SSIM: 0.8914 | Latency: 560.0 ms
+Sample 0420/0429 | PSNR: 26.97 dB | SSIM: 0.9471 | Latency: 603.6 ms
+Sample 0429/0429 | PSNR: 30.08 dB | SSIM: 0.9703 | Latency: 634.6 ms
+
+================================================================================
+ WATERMAMBA TEST RESULTS SUMMARY
+ Total Test Images:  429
+ Average PSNR:       26.77 dB
+ Average SSIM:       0.9080
+ Average Latency:    789.72 ms per image
+ Visual Outputs:     E:\sem5_project\results\watermamba\visual_comparisons
+================================================================================
+
+
+[Done] Testing finished. Full logs saved at: E:\sem5_project\logs\watermamba_test_20261003_100849.log

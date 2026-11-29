@@ -1,0 +1,51 @@
+================================================================================
+ WaterMamba Logger initialized
+ Timestamp: 2026-10-02 16:27:34
+ Log File:  E:\sem5_project\logs\watermamba_smoke_test_20261002_162734.log
+================================================================================
+Command line arguments: {'mode': 'smoke_test', 'dim': 32, 'img_size': 256, 'blocks': 1, 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': 'dataset/LSUI/lsui_splits.csv', 'epochs': 10, 'batch_size': 2, 'lr': 0.0001, 'num_workers': 0, 'checkpoint_dir': 'checkpoints/watermamba', 'checkpoint': 'checkpoints/watermamba/watermamba_best.pth', 'log_dir': 'logs', 'results_dir': 'results/watermamba', 'save_every': 5, 'log_interval': 10, 'num_visuals': 10, 'max_samples': None, 'max_val_batches': None, 'cpu': False}
+
+================================================================================
+ RUNNING WATERMAMBA END-TO-END SMOKE TEST
+================================================================================
+Running mini-training with resolution 32x32 and 2 epochs...
+
+================================================================================
+ STARTING WATERMAMBA TRAINING
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Resolution:     32x32
+ Base Dim:       16
+ Batch Size:     2
+ Learning Rate:  0.0001
+ Epochs:         2
+================================================================================
+ Model initialized. Total parameters: 2.531 M
+Loaded 4 pairs for split 'train' from LSUI
+Loaded 4 pairs for split 'val' from LSUI
+[Epoch 001/002] Batch 0002/0002 | Loss: 0.17259 (Avg: 0.16443) | Speed: 0.30 batch/s
+--> [Epoch 001/002 Completed in 8.4s] Train Loss: 0.16443 | Val Loss: 0.11678 | Val PSNR: 16.46 dB | Val SSIM: 0.6383 | LR: 5.050000e-05
+
+[Done] Run finished. Full logs saved at: E:\sem5_project\logs\watermamba_smoke_test_20261002_162734.log
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 642, in <module>
+    main()
+    ~~~~^^
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 629, in main
+    run_smoke_test(args)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 562, in run_smoke_test
+    ckpt_path = run_training(args)
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 642, in <module>
+    main()
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 629, in main
+    run_smoke_test(args)
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 562, in run_smoke_test
+    ckpt_path = run_training(args)
+  File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 441, in run_training
+      File "E:\sem5_project\scripts\waterMamba\train_and_test.py", line 53, in write
+    self.terminal.write(message)
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2605' in position 5: character maps to <undefined>

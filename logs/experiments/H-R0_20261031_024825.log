@@ -1,0 +1,12 @@
+================================================================================
+ EXPERIMENT RUNNER: H-R0 [Group D]
+ Timestamp:  2026-10-31 02:48:25
+ Log File:   logs/experiments\H-R0_20261031_024825.log
+ Model:      hm | Scan: full | Attn: none | Act: base
+ Resolution: 64x64 | Subset: 2% | Epochs: 1 | Batch: 1
+================================================================================
+Compute Device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+Model Parameters: 3.368 M
+Loaded 68 pairs for split 'train' from LSUI
+Loaded 100 pairs for split 'val' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 263.9 MB (0.26 GB)

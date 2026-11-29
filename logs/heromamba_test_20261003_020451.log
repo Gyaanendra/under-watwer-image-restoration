@@ -1,0 +1,33 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 02:04:51
+ Log File:  E:\sem5_project\logs\heromamba_test_20261003_020451.log
+================================================================================
+Command line arguments: {'checkpoint': 'checkpoints/heromamba/heromamba_best.pth', 'base_dim': 32, 'img_size': 256, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'results_dir': 'results/heromamba', 'log_dir': 'logs', 'num_visuals': 2, 'max_samples': 2, 'cpu': False}
+Loading checkpoint weights from: checkpoints/heromamba/heromamba_best.pth
+Model weights loaded successfully.
+
+================================================================================
+ STARTING HERO-MAMBA TESTING & EVALUATION
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Scan Mode:      auto (using 2D scan: True)
+ Resolution:     256x256
+ Results Folder: E:\sem5_project\results\heromamba
+================================================================================
+Loaded 2 pairs for split 'test' from LSUI
+
+--- Running Inference on Test Dataset ---
+Sample 0002/0002 | PSNR: 16.03 dB | SSIM: 0.8912 | Latency: 257.5 ms
+
+================================================================================
+ HERO-MAMBA TEST RESULTS SUMMARY
+ Total Test Images:  2
+ Average PSNR:       17.76 dB
+ Average SSIM:       0.8788
+ Average Latency:    1202.49 ms per image
+ Visual Outputs:     E:\sem5_project\results\heromamba\visual_comparisons
+================================================================================
+
+
+[Done] Testing finished. Full logs saved at: E:\sem5_project\logs\heromamba_test_20261003_020451.log

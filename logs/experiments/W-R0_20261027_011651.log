@@ -1,0 +1,53 @@
+================================================================================
+ EXPERIMENT RUNNER: W-R0 [Group D]
+ Timestamp:  2026-10-27 01:16:51
+ Log File:   logs/experiments\W-R0_20261027_011651.log
+ Model:      wm | Scan: full | Attn: none | Act: base
+ Resolution: 64x64 | Subset: 25% | Epochs: 5 | Batch: 1
+================================================================================
+Compute Device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+Model Parameters: 15.175 M
+Loaded 855 pairs for split 'train' from LSUI
+Loaded 100 pairs for split 'val' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 1605.4 MB (1.57 GB)
+--> [Epoch 01/05 - 22779.5s] Train Loss: 0.08307 | Val PSNR: 22.37 dB | Val SSIM: 0.8775 | Val PSNR-MM: 24.26 dB | Peak VRAM: 1724.3 MB
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\experiments\train_experiment.py", line 198, in main
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\autograd\graph.py", line 979, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\experiments\train_experiment.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "E:\sem5_project\scripts\experiments\train_experiment.py", line 260, in main
+    "status": status,
+              ^^^^^^
+UnboundLocalError: cannot access local variable 'status' where it is not associated with a value

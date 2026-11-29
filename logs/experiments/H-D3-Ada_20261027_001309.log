@@ -1,0 +1,21 @@
+================================================================================
+ EXPERIMENT RUNNER: H-D3-Ada [Group B]
+ Timestamp:  2026-10-27 00:13:09
+ Log File:   logs/experiments\H-D3-Ada_20261027_001309.log
+ Model:      hm | Scan: pooled_ssm | Attn: none | Act: adaptivegate
+ Resolution: 128x128 | Subset: 25% | Epochs: 5 | Batch: 4
+================================================================================
+Compute Device: cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+Model Parameters: 5.153 M
+Loaded 855 pairs for split 'train' from LSUI
+Loaded 100 pairs for split 'val' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 472.9 MB (0.46 GB)
+--> [Epoch 01/05 - 123.8s] Train Loss: 0.09240 | Val PSNR: 20.85 dB | Val SSIM: 0.8616 | Val PSNR-MM: 22.89 dB | Peak VRAM: 526.4 MB
+--> [Epoch 02/05 - 119.0s] Train Loss: 0.08672 | Val PSNR: 21.63 dB | Val SSIM: 0.8704 | Val PSNR-MM: 23.25 dB | Peak VRAM: 526.4 MB
+--> [Epoch 03/05 - 120.2s] Train Loss: 0.08380 | Val PSNR: 21.71 dB | Val SSIM: 0.8714 | Val PSNR-MM: 23.58 dB | Peak VRAM: 526.4 MB
+--> [Epoch 04/05 - 119.2s] Train Loss: 0.08192 | Val PSNR: 22.19 dB | Val SSIM: 0.8728 | Val PSNR-MM: 23.89 dB | Peak VRAM: 526.4 MB
+--> [Epoch 05/05 - 125.8s] Train Loss: 0.07935 | Val PSNR: 22.46 dB | Val SSIM: 0.8762 | Val PSNR-MM: 24.17 dB | Peak VRAM: 526.4 MB
+[Matrix Updated] Result recorded in: logs/experiments/experiment_matrix.csv
+================================================================================
+ FINISHED: H-D3-Ada | Status: COMPLETED | Best PSNR: 22.46 dB | Best SSIM: 0.8762
+================================================================================

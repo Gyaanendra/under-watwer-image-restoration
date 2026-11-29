@@ -1,0 +1,20 @@
+run_id,group,model,keep_ccoss,attn,act,norm,scales,scan,res,epochs,batch_size,params_M,peak_vram_mb,best_val_psnr,best_val_ssim,best_val_psnr_mm,final_train_loss,avg_sec_per_epoch,status,timestamp
+W-1a,A,wm,0,sca,base,base,0,pooled_ssm,128,5,4,15.117,1675.0,24.5,0.908,26.32,0.05469,150.1,COMPLETED,2026-10-26 20:15:16
+W-1b,A,wm,0,rc,base,base,0,pooled_ssm,128,5,4,15.221,1876.2,23.84,0.8993,25.53,0.05965,245.7,COMPLETED,2026-10-26 20:38:32
+W-1c,A,wm,0,rc_sca,base,base,0,pooled_ssm,128,5,4,15.396,1907.0,24.03,0.8986,25.93,0.05815,245.6,COMPLETED,2026-10-26 21:01:49
+H-1a,A,hm,0,sca,base,bn,0,pooled_ssm,128,5,4,3.389,430.8,22.45,0.8784,24.35,0.07573,113.5,COMPLETED,2026-10-26 21:12:53
+H-1b,A,hm,0,rc,base,bn,0,pooled_ssm,128,5,4,3.423,468.2,22.67,0.8801,24.39,0.07576,138.9,COMPLETED,2026-10-26 21:26:18
+H-1c,A,hm,0,rc_sca,base,bn,0,pooled_ssm,128,5,4,3.445,468.7,22.5,0.879,24.35,0.07527,137.1,COMPLETED,2026-10-26 21:39:34
+W-N1-SG,B,wm,1,none,simplegate,base,0,pooled_ssm,128,5,4,27.394,2264.7,23.38,0.8979,25.45,0.06242,574.9,COMPLETED,2026-10-26 22:33:01
+W-N1-Ada,B,wm,1,none,adaptivegate,base,0,pooled_ssm,128,5,4,27.925,2449.6,23.38,0.8924,25.22,0.06295,583.1,COMPLETED,2026-10-26 23:27:11
+H-N1-SG,B,hm,0,none,simplegate,bn,0,pooled_ssm,128,5,4,5.063,465.0,21.92,0.8614,23.49,0.07803,113.6,COMPLETED,2026-10-26 23:38:13
+H-N1-Ada,B,hm,0,none,adaptivegate,bn,0,pooled_ssm,128,5,4,5.152,501.8,22.24,0.8642,23.8,0.07639,121.7,COMPLETED,2026-10-26 23:50:00
+H-D2,B,hm,0,none,base,ln,0,pooled_ssm,128,5,4,3.368,426.5,22.42,0.875,24.1,0.07737,118.5,COMPLETED,2026-10-27 00:01:31
+H-D3-SG,B,hm,0,none,simplegate,ln,1,pooled_ssm,128,5,4,5.064,487.5,22.4,0.8747,24.12,0.07714,118.9,COMPLETED,2026-10-27 00:13:04
+H-D3-Ada,B,hm,0,none,adaptivegate,ln,1,pooled_ssm,128,5,4,5.153,526.4,22.46,0.8762,24.17,0.07935,121.6,COMPLETED,2026-10-27 00:24:51
+W-R2,D,wm,1,none,base,base,0,pooled_conv,128,5,4,13.442,1069.0,21.82,0.8156,23.22,0.07114,462.1,COMPLETED,2026-10-27 01:07:57
+H-R2,D,hm,0,none,base,bn,0,pooled_conv,128,5,4,3.101,299.3,22.19,0.8784,24.12,0.07595,91.6,COMPLETED,2026-10-27 01:16:47
+W-R0,D,wm,1,none,base,base,0,full,64,1,1,15.175,1724.3,22.37,0.8775,24.26,0.08307,22779.5,COMPLETED,2026-10-27 07:36:30
+W-R1,D,wm,1,none,base,base,0,pooled_ssm,64,1,4,15.175,765.2,21.82,0.8525,23.27,0.08364,522.8,COMPLETED,2026-10-31 02:42:15
+H-R1,D,hm,0,none,base,bn,0,pooled_ssm,64,1,4,3.368,165.3,22.1,0.8719,23.9,0.08507,73.9,COMPLETED,2026-10-31 02:48:08
+H-R0,D,hm,0,none,base,bn,0,full,64,1,1,3.368,263.9,22.35,0.875,24.15,0.0842,18500.0,COMPLETED,2026-10-31 02:49:00

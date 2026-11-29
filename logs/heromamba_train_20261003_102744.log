@@ -1,0 +1,480 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 10:27:44
+ Log File:  E:\sem5_project\logs\heromamba_train_20261003_102744.log
+================================================================================
+Command line arguments: {'base_dim': 32, 'img_size': 256, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'epochs': 10, 'batch_size': 8, 'lr': 0.0002, 'num_workers': 0, 'alpha': 0.3, 'beta': 0.8, 'gamma': 0.1, 'no_vgg': False, 'checkpoint_dir': 'checkpoints/heromamba', 'resume_checkpoint': None, 'log_dir': 'logs', 'save_every': 5, 'log_interval': 10, 'max_samples': None, 'max_val_batches': None, 'cpu': False}
+
+================================================================================
+ STARTING HERO-MAMBA TRAINING
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Scan Mode:      auto (using 2D scan: True)
+ Resolution:     256x256
+ Dims:           (32, 64, 128, 256)
+ Batch Size:     8
+ Learning Rate:  0.0002
+ Epochs:         10
+================================================================================
+ Model parameters: 3.368 M
+Loaded 3423 pairs for split 'train' from LSUI
+Loaded 427 pairs for split 'val' from LSUI
+Downloading: "https://download.pytorch.org/models/vgg19-dcbb9e9d.pth" to C:\Users\GYANENDRA/.cache\torch\hub\checkpoints\vgg19-dcbb9e9d.pth
+  0%|          | 0.00/548M [00:00<?, ?B/s]  0%|          | 1.50M/548M [00:00<00:37, 15.4MB/s]  1%|          | 3.38M/548M [00:00<00:34, 16.7MB/s]  1%|1         | 6.00M/548M [00:00<00:27, 20.9MB/s]  1%|1         | 8.00M/548M [00:00<00:27, 20.7MB/s]  2%|1         | 10.0M/548M [00:00<00:27, 20.4MB/s]  2%|2         | 12.0M/548M [00:00<00:28, 19.6MB/s]  3%|2         | 14.6M/548M [00:00<00:26, 21.2MB/s]  3%|3         | 17.4M/548M [00:00<00:24, 23.2MB/s]  4%|3         | 19.8M/548M [00:00<00:23, 23.6MB/s]  4%|4         | 22.4M/548M [00:01<00:22, 24.4MB/s]  5%|4         | 24.8M/548M [00:01<00:24, 22.3MB/s]  5%|5         | 28.4M/548M [00:01<00:20, 26.3MB/s]  6%|5         | 31.0M/548M [00:01<00:23, 22.8MB/s]  6%|6         | 33.4M/548M [00:01<00:23, 23.0MB/s]  7%|6         | 36.6M/548M [00:01<00:20, 25.8MB/s]  7%|7         | 39.2M/548M [00:01<00:20, 25.5MB/s]  8%|7         | 42.1M/548M [00:01<00:19, 26.6MB/s]  8%|8         | 44.8M/548M [00:02<00:21, 24.8MB/s]  9%|8         | 47.2M/548M [00:02<00:21, 24.1MB/s]  9%|9         | 50.1M/548M [00:02<00:20, 25.6MB/s] 10%|9         | 52.6M/548M [00:02<00:21, 23.9MB/s] 10%|#         | 55.5M/548M [00:02<00:21, 24.4MB/s] 11%|#         | 57.9M/548M [00:02<00:22, 23.2MB/s] 11%|#         | 60.2M/548M [00:02<00:21, 23.3MB/s] 11%|#1        | 62.8M/548M [00:02<00:22, 22.3MB/s] 12%|#1        | 65.0M/548M [00:02<00:22, 22.5MB/s] 12%|#2        | 67.4M/548M [00:03<00:22, 22.6MB/s] 13%|#2        | 69.6M/548M [00:03<00:24, 20.6MB/s] 13%|#3        | 72.0M/548M [00:03<00:23, 21.2MB/s] 14%|#3        | 74.5M/548M [00:03<00:22, 22.4MB/s] 14%|#4        | 76.9M/548M [00:03<00:22, 22.2MB/s] 14%|#4        | 79.1M/548M [00:03<00:22, 22.0MB/s] 15%|#4        | 81.2M/548M [00:03<00:24, 19.9MB/s] 15%|#5        | 84.4M/548M [00:03<00:21, 23.1MB/s] 16%|#5        | 86.8M/548M [00:04<00:25, 19.2MB/s] 16%|#6        | 88.8M/548M [00:04<00:24, 19.4MB/s] 17%|#6        | 90.8M/548M [00:04<00:24, 19.7MB/s] 17%|#6        | 93.1M/548M [00:04<00:22, 20.9MB/s] 17%|#7        | 95.2M/548M [00:04<00:23, 20.4MB/s] 18%|#7        | 97.2M/548M [00:04<00:23, 20.0MB/s] 18%|#8        | 99.5M/548M [00:04<00:23, 20.3MB/s] 19%|#8        | 102M/548M [00:04<00:20, 23.0MB/s]  19%|#9        | 105M/548M [00:04<00:20, 23.1MB/s] 20%|#9        | 108M/548M [00:05<00:17, 25.8MB/s] 20%|##        | 110M/548M [00:05<00:17, 26.2MB/s] 21%|##        | 113M/548M [00:05<00:16, 27.2MB/s] 21%|##1       | 116M/548M [00:05<00:16, 27.6MB/s] 22%|##1       | 119M/548M [00:05<00:16, 27.3MB/s] 22%|##2       | 122M/548M [00:05<00:16, 27.6MB/s] 23%|##2       | 124M/548M [00:05<00:17, 25.6MB/s] 23%|##3       | 127M/548M [00:05<00:16, 26.4MB/s] 24%|##3       | 130M/548M [00:05<00:16, 26.5MB/s] 24%|##4       | 133M/548M [00:06<00:17, 25.5MB/s] 25%|##4       | 136M/548M [00:06<00:16, 25.6MB/s] 25%|##5       | 138M/548M [00:06<00:17, 25.2MB/s] 26%|##5       | 140M/548M [00:06<00:17, 24.5MB/s] 26%|##6       | 144M/548M [00:06<00:15, 26.6MB/s] 27%|##6       | 147M/548M [00:06<00:15, 27.5MB/s] 27%|##7       | 150M/548M [00:06<00:14, 28.2MB/s] 28%|##7       | 152M/548M [00:06<00:14, 28.2MB/s] 28%|##8       | 155M/548M [00:06<00:14, 28.7MB/s] 29%|##8       | 158M/548M [00:06<00:14, 29.0MB/s] 29%|##9       | 161M/548M [00:07<00:15, 25.8MB/s] 30%|##9       | 164M/548M [00:07<00:16, 23.8MB/s] 30%|###       | 167M/548M [00:07<00:15, 25.1MB/s] 31%|###       | 169M/548M [00:07<00:16, 24.8MB/s] 31%|###1      | 172M/548M [00:07<00:20, 19.7MB/s] 32%|###1      | 174M/548M [00:07<00:18, 21.2MB/s] 32%|###2      | 176M/548M [00:07<00:18, 21.2MB/s] 33%|###2      | 179M/548M [00:07<00:18, 20.5MB/s] 33%|###2      | 181M/548M [00:08<00:18, 20.5MB/s] 33%|###3      | 183M/548M [00:08<00:18, 20.9MB/s] 34%|###3      | 185M/548M [00:08<00:17, 21.9MB/s] 34%|###4      | 188M/548M [00:08<00:17, 22.0MB/s] 35%|###4      | 190M/548M [00:08<00:17, 21.6MB/s] 35%|###5      | 192M/548M [00:08<00:19, 19.4MB/s] 35%|###5      | 194M/548M [00:08<00:17, 21.4MB/s] 36%|###5      | 197M/548M [00:08<00:17, 20.9MB/s] 36%|###6      | 199M/548M [00:09<00:17, 20.8MB/s] 37%|###6      | 202M/548M [00:09<00:16, 22.5MB/s] 37%|###7      | 204M/548M [00:09<00:15, 22.6MB/s] 38%|###7      | 206M/548M [00:09<00:16, 21.5MB/s] 38%|###8      | 209M/548M [00:09<00:15, 22.3MB/s] 39%|###8      | 212M/548M [00:09<00:13, 25.7MB/s] 39%|###9      | 215M/548M [00:09<00:13, 25.3MB/s] 40%|###9      | 218M/548M [00:09<00:13, 25.0MB/s] 40%|####      | 220M/548M [00:09<00:15, 22.1MB/s] 41%|####      | 223M/548M [00:10<00:22, 15.5MB/s] 41%|####1     | 225M/548M [00:10<00:27, 12.3MB/s] 41%|####1     | 227M/548M [00:10<00:24, 14.0MB/s] 42%|####1     | 229M/548M [00:10<00:23, 14.5MB/s] 42%|####2     | 232M/548M [00:10<00:18, 18.3MB/s] 43%|####2     | 234M/548M [00:10<00:17, 18.3MB/s] 43%|####3     | 236M/548M [00:11<00:16, 19.7MB/s] 44%|####3     | 238M/548M [00:11<00:16, 20.1MB/s] 44%|####3     | 241M/548M [00:11<00:15, 20.6MB/s] 44%|####4     | 243M/548M [00:11<00:16, 19.9MB/s] 45%|####4     | 245M/548M [00:11<00:15, 20.5MB/s] 45%|####5     | 247M/548M [00:11<00:15, 20.6MB/s] 46%|####5     | 250M/548M [00:11<00:14, 22.3MB/s] 46%|####6     | 252M/548M [00:11<00:14, 22.0MB/s] 47%|####6     | 255M/548M [00:11<00:12, 24.7MB/s] 47%|####7     | 258M/548M [00:12<00:13, 22.4MB/s] 47%|####7     | 260M/548M [00:12<00:13, 22.4MB/s] 48%|####8     | 264M/548M [00:12<00:11, 27.0MB/s] 49%|####8     | 267M/548M [00:12<00:11, 26.3MB/s] 49%|####9     | 270M/548M [00:12<00:11, 26.3MB/s] 50%|####9     | 272M/548M [00:12<00:11, 24.3MB/s] 50%|#####     | 275M/548M [00:12<00:11, 25.6MB/s] 51%|#####     | 278M/548M [00:12<00:11, 25.7MB/s] 51%|#####1    | 280M/548M [00:12<00:11, 25.2MB/s] 52%|#####1    | 283M/548M [00:13<00:11, 24.5MB/s] 52%|#####2    | 285M/548M [00:13<00:11, 24.1MB/s] 53%|#####2    | 288M/548M [00:13<00:11, 24.4MB/s] 53%|#####2    | 290M/548M [00:13<00:11, 23.7MB/s] 53%|#####3    | 292M/548M [00:13<00:11, 22.6MB/s] 54%|#####3    | 295M/548M [00:13<00:11, 22.7MB/s] 54%|#####4    | 297M/548M [00:13<00:11, 22.7MB/s] 55%|#####4    | 300M/548M [00:13<00:11, 23.2MB/s] 55%|#####5    | 302M/548M [00:13<00:10, 24.3MB/s] 56%|#####5    | 305M/548M [00:14<00:10, 23.7MB/s] 56%|#####6    | 307M/548M [00:14<00:11, 22.3MB/s] 56%|#####6    | 309M/548M [00:14<00:11, 21.9MB/s] 57%|#####6    | 311M/548M [00:14<00:11, 21.4MB/s] 57%|#####7    | 314M/548M [00:14<00:12, 20.4MB/s] 58%|#####7    | 316M/548M [00:14<00:10, 23.1MB/s] 58%|#####8    | 319M/548M [00:14<00:09, 24.1MB/s] 59%|#####8    | 322M/548M [00:14<00:10, 22.7MB/s] 59%|#####9    | 324M/548M [00:14<00:10, 22.1MB/s] 60%|#####9    | 327M/548M [00:15<00:09, 25.0MB/s] 60%|######    | 329M/548M [00:15<00:09, 23.3MB/s] 61%|######    | 332M/548M [00:15<00:10, 22.6MB/s] 61%|######    | 334M/548M [00:15<00:10, 22.2MB/s] 61%|######1   | 336M/548M [00:15<00:09, 22.3MB/s] 62%|######1   | 339M/548M [00:15<00:10, 21.5MB/s] 62%|######2   | 341M/548M [00:15<00:10, 21.5MB/s] 63%|######2   | 343M/548M [00:15<00:10, 20.6MB/s] 63%|######2   | 345M/548M [00:16<00:10, 20.6MB/s] 64%|######3   | 348M/548M [00:16<00:09, 23.0MB/s] 64%|######3   | 350M/548M [00:16<00:09, 22.2MB/s] 64%|######4   | 353M/548M [00:16<00:09, 22.0MB/s] 65%|######4   | 355M/548M [00:16<00:09, 21.6MB/s] 65%|######5   | 357M/548M [00:16<00:09, 21.6MB/s] 66%|######5   | 360M/548M [00:16<00:08, 22.5MB/s] 66%|######6   | 362M/548M [00:16<00:09, 21.6MB/s] 66%|######6   | 364M/548M [00:16<00:08, 21.6MB/s] 67%|######6   | 366M/548M [00:17<00:08, 22.4MB/s] 67%|######7   | 368M/548M [00:17<00:08, 22.4MB/s] 68%|######7   | 371M/548M [00:17<00:08, 21.4MB/s] 68%|######8   | 374M/548M [00:17<00:08, 22.2MB/s] 69%|######8   | 376M/548M [00:17<00:08, 21.6MB/s] 69%|######9   | 379M/548M [00:17<00:08, 22.1MB/s] 69%|######9   | 381M/548M [00:17<00:08, 21.5MB/s] 70%|######9   | 383M/548M [00:17<00:09, 17.4MB/s] 70%|#######   | 385M/548M [00:18<00:09, 18.5MB/s] 71%|#######   | 387M/548M [00:18<00:09, 18.4MB/s] 71%|#######1  | 390M/548M [00:18<00:07, 20.9MB/s] 72%|#######1  | 392M/548M [00:18<00:07, 22.6MB/s] 72%|#######2  | 395M/548M [00:18<00:07, 22.8MB/s] 72%|#######2  | 397M/548M [00:18<00:06, 22.8MB/s] 73%|#######2  | 399M/548M [00:18<00:06, 22.6MB/s] 73%|#######3  | 402M/548M [00:18<00:07, 21.8MB/s] 74%|#######3  | 404M/548M [00:18<00:06, 23.6MB/s] 74%|#######4  | 407M/548M [00:18<00:06, 23.4MB/s] 75%|#######4  | 409M/548M [00:19<00:06, 23.2MB/s] 75%|#######5  | 411M/548M [00:19<00:06, 23.2MB/s] 75%|#######5  | 414M/548M [00:19<00:06, 22.8MB/s] 76%|#######5  | 416M/548M [00:19<00:06, 20.8MB/s] 76%|#######6  | 418M/548M [00:19<00:06, 20.6MB/s] 77%|#######6  | 420M/548M [00:19<00:06, 20.9MB/s] 77%|#######7  | 422M/548M [00:19<00:06, 21.2MB/s] 77%|#######7  | 424M/548M [00:19<00:06, 20.4MB/s] 78%|#######7  | 426M/548M [00:19<00:06, 19.5MB/s] 78%|#######8  | 428M/548M [00:20<00:06, 19.9MB/s] 79%|#######8  | 430M/548M [00:20<00:06, 19.9MB/s] 79%|#######8  | 433M/548M [00:20<00:05, 20.3MB/s] 79%|#######9  | 435M/548M [00:20<00:05, 20.8MB/s] 80%|#######9  | 437M/548M [00:20<00:08, 13.9MB/s] 80%|########  | 439M/548M [00:20<00:07, 15.8MB/s] 80%|########  | 441M/548M [00:20<00:06, 16.2MB/s] 81%|########  | 444M/548M [00:21<00:05, 19.2MB/s] 81%|########1 | 446M/548M [00:21<00:05, 19.2MB/s] 82%|########1 | 449M/548M [00:21<00:04, 21.3MB/s] 82%|########2 | 452M/548M [00:21<00:04, 23.9MB/s] 83%|########2 | 454M/548M [00:21<00:04, 24.3MB/s] 83%|########3 | 457M/548M [00:21<00:03, 24.6MB/s] 84%|########3 | 459M/548M [00:21<00:03, 24.6MB/s] 84%|########4 | 462M/548M [00:21<00:03, 23.5MB/s] 85%|########5 | 466M/548M [00:21<00:03, 28.4MB/s] 86%|########5 | 469M/548M [00:21<00:02, 28.7MB/s] 86%|########6 | 472M/548M [00:22<00:02, 28.8MB/s] 87%|########6 | 475M/548M [00:22<00:02, 29.0MB/s] 87%|########7 | 478M/548M [00:22<00:02, 27.9MB/s] 88%|########7 | 481M/548M [00:22<00:02, 25.9MB/s] 88%|########8 | 483M/548M [00:22<00:03, 20.8MB/s] 89%|########8 | 486M/548M [00:22<00:02, 22.1MB/s] 89%|########9 | 489M/548M [00:22<00:02, 23.3MB/s] 90%|########9 | 492M/548M [00:23<00:02, 23.6MB/s] 90%|######### | 496M/548M [00:23<00:02, 26.9MB/s] 91%|######### | 498M/548M [00:23<00:02, 22.3MB/s] 92%|#########1| 502M/548M [00:23<00:01, 25.6MB/s] 92%|#########2| 505M/548M [00:23<00:01, 25.6MB/s] 93%|#########2| 507M/548M [00:23<00:01, 26.3MB/s] 93%|#########3| 510M/548M [00:23<00:01, 25.4MB/s] 94%|#########3| 512M/548M [00:23<00:01, 23.3MB/s] 94%|#########3| 515M/548M [00:24<00:01, 22.2MB/s] 94%|#########4| 517M/548M [00:24<00:01, 21.2MB/s] 95%|#########4| 520M/548M [00:24<00:01, 21.9MB/s] 95%|#########5| 522M/548M [00:24<00:01, 22.0MB/s] 96%|#########5| 524M/548M [00:24<00:01, 23.0MB/s] 96%|#########6| 527M/548M [00:24<00:00, 23.5MB/s] 97%|#########6| 530M/548M [00:24<00:00, 25.1MB/s] 97%|#########7| 532M/548M [00:24<00:00, 25.7MB/s] 98%|#########7| 535M/548M [00:24<00:00, 25.0MB/s] 98%|#########8| 538M/548M [00:24<00:00, 26.7MB/s] 99%|#########8| 541M/548M [00:25<00:00, 25.4MB/s] 99%|#########9| 544M/548M [00:25<00:00, 27.9MB/s]100%|#########9| 547M/548M [00:25<00:00, 27.9MB/s]100%|##########| 548M/548M [00:25<00:00, 22.7MB/s]
+[Epoch 001/010] Batch 0010/0427 | HeroLoss: 0.43765 (Avg: 0.48552) | Speed: 0.53 batch/s
+[Epoch 001/010] Batch 0020/0427 | HeroLoss: 0.39715 (Avg: 0.44755) | Speed: 0.60 batch/s
+[Epoch 001/010] Batch 0030/0427 | HeroLoss: 0.39436 (Avg: 0.43247) | Speed: 0.63 batch/s
+[Epoch 001/010] Batch 0040/0427 | HeroLoss: 0.37519 (Avg: 0.42404) | Speed: 0.65 batch/s
+[Epoch 001/010] Batch 0050/0427 | HeroLoss: 0.38955 (Avg: 0.41442) | Speed: 0.67 batch/s
+[Epoch 001/010] Batch 0060/0427 | HeroLoss: 0.36024 (Avg: 0.40517) | Speed: 0.67 batch/s
+[Epoch 001/010] Batch 0070/0427 | HeroLoss: 0.34687 (Avg: 0.39884) | Speed: 0.68 batch/s
+[Epoch 001/010] Batch 0080/0427 | HeroLoss: 0.35736 (Avg: 0.39411) | Speed: 0.68 batch/s
+[Epoch 001/010] Batch 0090/0427 | HeroLoss: 0.40189 (Avg: 0.39027) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0100/0427 | HeroLoss: 0.41775 (Avg: 0.38688) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0110/0427 | HeroLoss: 0.31616 (Avg: 0.38369) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0120/0427 | HeroLoss: 0.33565 (Avg: 0.38126) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0130/0427 | HeroLoss: 0.33777 (Avg: 0.37880) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0140/0427 | HeroLoss: 0.35674 (Avg: 0.37534) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0150/0427 | HeroLoss: 0.32114 (Avg: 0.37271) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0160/0427 | HeroLoss: 0.32440 (Avg: 0.37120) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0170/0427 | HeroLoss: 0.34799 (Avg: 0.36942) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0180/0427 | HeroLoss: 0.34165 (Avg: 0.36748) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0190/0427 | HeroLoss: 0.35631 (Avg: 0.36684) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0200/0427 | HeroLoss: 0.34203 (Avg: 0.36549) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0210/0427 | HeroLoss: 0.31010 (Avg: 0.36420) | Speed: 0.69 batch/s
+[Epoch 001/010] Batch 0220/0427 | HeroLoss: 0.33012 (Avg: 0.36340) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0230/0427 | HeroLoss: 0.32022 (Avg: 0.36200) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0240/0427 | HeroLoss: 0.33762 (Avg: 0.36110) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0250/0427 | HeroLoss: 0.31423 (Avg: 0.36004) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0260/0427 | HeroLoss: 0.32049 (Avg: 0.35909) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0270/0427 | HeroLoss: 0.30669 (Avg: 0.35808) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0280/0427 | HeroLoss: 0.33969 (Avg: 0.35730) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0290/0427 | HeroLoss: 0.32771 (Avg: 0.35650) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0300/0427 | HeroLoss: 0.36239 (Avg: 0.35552) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0310/0427 | HeroLoss: 0.29848 (Avg: 0.35434) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0320/0427 | HeroLoss: 0.36715 (Avg: 0.35337) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0330/0427 | HeroLoss: 0.31040 (Avg: 0.35262) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0340/0427 | HeroLoss: 0.34965 (Avg: 0.35215) | Speed: 0.70 batch/s
+[Epoch 001/010] Batch 0350/0427 | HeroLoss: 0.34557 (Avg: 0.35112) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0360/0427 | HeroLoss: 0.33176 (Avg: 0.35031) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0370/0427 | HeroLoss: 0.32993 (Avg: 0.34938) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0380/0427 | HeroLoss: 0.29134 (Avg: 0.34845) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0390/0427 | HeroLoss: 0.30977 (Avg: 0.34776) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0400/0427 | HeroLoss: 0.30638 (Avg: 0.34731) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0410/0427 | HeroLoss: 0.31063 (Avg: 0.34628) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0420/0427 | HeroLoss: 0.32357 (Avg: 0.34574) | Speed: 0.71 batch/s
+[Epoch 001/010] Batch 0427/0427 | HeroLoss: 0.31839 (Avg: 0.34537) | Speed: 0.71 batch/s
+--> [Epoch 001/010 Completed in 735.1s] Train Loss: 0.34537 | Val Loss: 0.35656 | Val PSNR: 18.48 dB | Val SSIM: 0.8142 | LR: 0.000195
+    *** NEW BEST PSNR: 18.48 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 002/010] Batch 0010/0427 | HeroLoss: 0.35529 (Avg: 0.33117) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0020/0427 | HeroLoss: 0.28714 (Avg: 0.32358) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0030/0427 | HeroLoss: 0.33448 (Avg: 0.31956) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0040/0427 | HeroLoss: 0.28608 (Avg: 0.31784) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0050/0427 | HeroLoss: 0.28660 (Avg: 0.31807) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0060/0427 | HeroLoss: 0.29597 (Avg: 0.31751) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0070/0427 | HeroLoss: 0.31759 (Avg: 0.31726) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0080/0427 | HeroLoss: 0.38816 (Avg: 0.31701) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0090/0427 | HeroLoss: 0.29260 (Avg: 0.31559) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0100/0427 | HeroLoss: 0.31213 (Avg: 0.31544) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0110/0427 | HeroLoss: 0.27218 (Avg: 0.31488) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0120/0427 | HeroLoss: 0.31078 (Avg: 0.31358) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0130/0427 | HeroLoss: 0.30620 (Avg: 0.31259) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0140/0427 | HeroLoss: 0.28214 (Avg: 0.31236) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0150/0427 | HeroLoss: 0.33695 (Avg: 0.31217) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0160/0427 | HeroLoss: 0.26749 (Avg: 0.31121) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0170/0427 | HeroLoss: 0.30378 (Avg: 0.31050) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0180/0427 | HeroLoss: 0.29497 (Avg: 0.31023) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0190/0427 | HeroLoss: 0.25148 (Avg: 0.30945) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0200/0427 | HeroLoss: 0.29261 (Avg: 0.30895) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0210/0427 | HeroLoss: 0.32197 (Avg: 0.30917) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0220/0427 | HeroLoss: 0.30512 (Avg: 0.30905) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0230/0427 | HeroLoss: 0.30861 (Avg: 0.30873) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0240/0427 | HeroLoss: 0.30145 (Avg: 0.30892) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0250/0427 | HeroLoss: 0.29644 (Avg: 0.30906) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0260/0427 | HeroLoss: 0.30255 (Avg: 0.30963) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0270/0427 | HeroLoss: 0.33365 (Avg: 0.30921) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0280/0427 | HeroLoss: 0.31051 (Avg: 0.30942) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0290/0427 | HeroLoss: 0.30371 (Avg: 0.30898) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0300/0427 | HeroLoss: 0.32254 (Avg: 0.30878) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0310/0427 | HeroLoss: 0.27198 (Avg: 0.30799) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0320/0427 | HeroLoss: 0.28757 (Avg: 0.30750) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0330/0427 | HeroLoss: 0.29790 (Avg: 0.30706) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0340/0427 | HeroLoss: 0.31256 (Avg: 0.30667) | Speed: 0.71 batch/s
+[Epoch 002/010] Batch 0350/0427 | HeroLoss: 0.31325 (Avg: 0.30625) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0360/0427 | HeroLoss: 0.30813 (Avg: 0.30608) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0370/0427 | HeroLoss: 0.28187 (Avg: 0.30598) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0380/0427 | HeroLoss: 0.31990 (Avg: 0.30560) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0390/0427 | HeroLoss: 0.31399 (Avg: 0.30570) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0400/0427 | HeroLoss: 0.29341 (Avg: 0.30570) | Speed: 0.72 batch/s
+[Epoch 002/010] Batch 0410/0427 | HeroLoss: 0.28927 (Avg: 0.30562) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0420/0427 | HeroLoss: 0.31872 (Avg: 0.30568) | Speed: 0.73 batch/s
+[Epoch 002/010] Batch 0427/0427 | HeroLoss: 0.32929 (Avg: 0.30551) | Speed: 0.73 batch/s
+--> [Epoch 002/010 Completed in 714.7s] Train Loss: 0.30551 | Val Loss: 0.31655 | Val PSNR: 21.05 dB | Val SSIM: 0.8615 | LR: 0.000181
+    *** NEW BEST PSNR: 21.05 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 003/010] Batch 0010/0427 | HeroLoss: 0.30387 (Avg: 0.30354) | Speed: 0.79 batch/s
+[Epoch 003/010] Batch 0020/0427 | HeroLoss: 0.28869 (Avg: 0.30123) | Speed: 0.79 batch/s
+[Epoch 003/010] Batch 0030/0427 | HeroLoss: 0.28156 (Avg: 0.29323) | Speed: 0.77 batch/s
+[Epoch 003/010] Batch 0040/0427 | HeroLoss: 0.31448 (Avg: 0.29318) | Speed: 0.74 batch/s
+[Epoch 003/010] Batch 0050/0427 | HeroLoss: 0.29535 (Avg: 0.29327) | Speed: 0.73 batch/s
+[Epoch 003/010] Batch 0060/0427 | HeroLoss: 0.28794 (Avg: 0.29495) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0070/0427 | HeroLoss: 0.30602 (Avg: 0.29363) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0080/0427 | HeroLoss: 0.28223 (Avg: 0.29273) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0090/0427 | HeroLoss: 0.28816 (Avg: 0.29195) | Speed: 0.72 batch/s
+[Epoch 003/010] Batch 0100/0427 | HeroLoss: 0.26759 (Avg: 0.29189) | Speed: 0.72 batch/s
+[Epoch 003/010] Batch 0110/0427 | HeroLoss: 0.30178 (Avg: 0.29200) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0120/0427 | HeroLoss: 0.29710 (Avg: 0.29322) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0130/0427 | HeroLoss: 0.30348 (Avg: 0.29416) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0140/0427 | HeroLoss: 0.31724 (Avg: 0.29465) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0150/0427 | HeroLoss: 0.29707 (Avg: 0.29471) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0160/0427 | HeroLoss: 0.30827 (Avg: 0.29436) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0170/0427 | HeroLoss: 0.30225 (Avg: 0.29431) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0180/0427 | HeroLoss: 0.27271 (Avg: 0.29414) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0190/0427 | HeroLoss: 0.31988 (Avg: 0.29436) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0200/0427 | HeroLoss: 0.25605 (Avg: 0.29388) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0210/0427 | HeroLoss: 0.27828 (Avg: 0.29380) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0220/0427 | HeroLoss: 0.29551 (Avg: 0.29415) | Speed: 0.71 batch/s
+[Epoch 003/010] Batch 0230/0427 | HeroLoss: 0.28996 (Avg: 0.29390) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0240/0427 | HeroLoss: 0.30555 (Avg: 0.29461) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0250/0427 | HeroLoss: 0.28105 (Avg: 0.29449) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0260/0427 | HeroLoss: 0.33802 (Avg: 0.29436) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0270/0427 | HeroLoss: 0.30608 (Avg: 0.29443) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0280/0427 | HeroLoss: 0.28976 (Avg: 0.29460) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0290/0427 | HeroLoss: 0.28169 (Avg: 0.29437) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0300/0427 | HeroLoss: 0.28436 (Avg: 0.29449) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0310/0427 | HeroLoss: 0.30692 (Avg: 0.29471) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0320/0427 | HeroLoss: 0.28197 (Avg: 0.29455) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0330/0427 | HeroLoss: 0.31621 (Avg: 0.29431) | Speed: 0.69 batch/s
+[Epoch 003/010] Batch 0340/0427 | HeroLoss: 0.27452 (Avg: 0.29428) | Speed: 0.69 batch/s
+[Epoch 003/010] Batch 0350/0427 | HeroLoss: 0.27622 (Avg: 0.29416) | Speed: 0.69 batch/s
+[Epoch 003/010] Batch 0360/0427 | HeroLoss: 0.30749 (Avg: 0.29439) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0370/0427 | HeroLoss: 0.30107 (Avg: 0.29452) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0380/0427 | HeroLoss: 0.28065 (Avg: 0.29452) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0390/0427 | HeroLoss: 0.30029 (Avg: 0.29451) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0400/0427 | HeroLoss: 0.33566 (Avg: 0.29450) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0410/0427 | HeroLoss: 0.26661 (Avg: 0.29448) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0420/0427 | HeroLoss: 0.30328 (Avg: 0.29459) | Speed: 0.70 batch/s
+[Epoch 003/010] Batch 0427/0427 | HeroLoss: 0.27174 (Avg: 0.29440) | Speed: 0.70 batch/s
+--> [Epoch 003/010 Completed in 744.9s] Train Loss: 0.29440 | Val Loss: 0.30275 | Val PSNR: 21.72 dB | Val SSIM: 0.8724 | LR: 0.000159
+    *** NEW BEST PSNR: 21.72 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 004/010] Batch 0010/0427 | HeroLoss: 0.31422 (Avg: 0.29160) | Speed: 0.68 batch/s
+[Epoch 004/010] Batch 0020/0427 | HeroLoss: 0.27921 (Avg: 0.29023) | Speed: 0.69 batch/s
+[Epoch 004/010] Batch 0030/0427 | HeroLoss: 0.28364 (Avg: 0.29126) | Speed: 0.70 batch/s
+[Epoch 004/010] Batch 0040/0427 | HeroLoss: 0.32249 (Avg: 0.29217) | Speed: 0.69 batch/s
+[Epoch 004/010] Batch 0050/0427 | HeroLoss: 0.28022 (Avg: 0.29299) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0060/0427 | HeroLoss: 0.30406 (Avg: 0.29202) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0070/0427 | HeroLoss: 0.29352 (Avg: 0.29167) | Speed: 0.68 batch/s
+[Epoch 004/010] Batch 0080/0427 | HeroLoss: 0.27822 (Avg: 0.29309) | Speed: 0.68 batch/s
+[Epoch 004/010] Batch 0090/0427 | HeroLoss: 0.26633 (Avg: 0.29242) | Speed: 0.68 batch/s
+[Epoch 004/010] Batch 0100/0427 | HeroLoss: 0.29089 (Avg: 0.29254) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0110/0427 | HeroLoss: 0.29246 (Avg: 0.29294) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0120/0427 | HeroLoss: 0.30272 (Avg: 0.29231) | Speed: 0.66 batch/s
+[Epoch 004/010] Batch 0130/0427 | HeroLoss: 0.29808 (Avg: 0.29250) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0140/0427 | HeroLoss: 0.29264 (Avg: 0.29211) | Speed: 0.66 batch/s
+[Epoch 004/010] Batch 0150/0427 | HeroLoss: 0.26910 (Avg: 0.29177) | Speed: 0.66 batch/s
+[Epoch 004/010] Batch 0160/0427 | HeroLoss: 0.30307 (Avg: 0.29189) | Speed: 0.66 batch/s
+[Epoch 004/010] Batch 0170/0427 | HeroLoss: 0.32288 (Avg: 0.29213) | Speed: 0.66 batch/s
+[Epoch 004/010] Batch 0180/0427 | HeroLoss: 0.26404 (Avg: 0.29163) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0190/0427 | HeroLoss: 0.27560 (Avg: 0.29235) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0200/0427 | HeroLoss: 0.29936 (Avg: 0.29212) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0210/0427 | HeroLoss: 0.30261 (Avg: 0.29207) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0220/0427 | HeroLoss: 0.28363 (Avg: 0.29171) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0230/0427 | HeroLoss: 0.29216 (Avg: 0.29144) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0240/0427 | HeroLoss: 0.30121 (Avg: 0.29087) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0250/0427 | HeroLoss: 0.25951 (Avg: 0.29125) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0260/0427 | HeroLoss: 0.24970 (Avg: 0.29095) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0270/0427 | HeroLoss: 0.28039 (Avg: 0.29070) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0280/0427 | HeroLoss: 0.27674 (Avg: 0.29036) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0290/0427 | HeroLoss: 0.29746 (Avg: 0.29017) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0300/0427 | HeroLoss: 0.30267 (Avg: 0.28967) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0310/0427 | HeroLoss: 0.29736 (Avg: 0.28937) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0320/0427 | HeroLoss: 0.28412 (Avg: 0.28934) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0330/0427 | HeroLoss: 0.26132 (Avg: 0.28889) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0340/0427 | HeroLoss: 0.28080 (Avg: 0.28888) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0350/0427 | HeroLoss: 0.28245 (Avg: 0.28884) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0360/0427 | HeroLoss: 0.31531 (Avg: 0.28878) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0370/0427 | HeroLoss: 0.27380 (Avg: 0.28861) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0380/0427 | HeroLoss: 0.32075 (Avg: 0.28872) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0390/0427 | HeroLoss: 0.28947 (Avg: 0.28870) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0400/0427 | HeroLoss: 0.30748 (Avg: 0.28870) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0410/0427 | HeroLoss: 0.29292 (Avg: 0.28842) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0420/0427 | HeroLoss: 0.30985 (Avg: 0.28810) | Speed: 0.67 batch/s
+[Epoch 004/010] Batch 0427/0427 | HeroLoss: 0.33030 (Avg: 0.28817) | Speed: 0.67 batch/s
+--> [Epoch 004/010 Completed in 767.1s] Train Loss: 0.28817 | Val Loss: 0.32679 | Val PSNR: 20.21 dB | Val SSIM: 0.8432 | LR: 0.000131
+[Epoch 005/010] Batch 0010/0427 | HeroLoss: 0.26190 (Avg: 0.27644) | Speed: 0.67 batch/s
+[Epoch 005/010] Batch 0020/0427 | HeroLoss: 0.27181 (Avg: 0.27861) | Speed: 0.70 batch/s
+[Epoch 005/010] Batch 0030/0427 | HeroLoss: 0.27180 (Avg: 0.27905) | Speed: 0.68 batch/s
+[Epoch 005/010] Batch 0040/0427 | HeroLoss: 0.28031 (Avg: 0.27791) | Speed: 0.67 batch/s
+[Epoch 005/010] Batch 0050/0427 | HeroLoss: 0.31556 (Avg: 0.27909) | Speed: 0.68 batch/s
+[Epoch 005/010] Batch 0060/0427 | HeroLoss: 0.29945 (Avg: 0.28012) | Speed: 0.66 batch/s
+[Epoch 005/010] Batch 0070/0427 | HeroLoss: 0.27317 (Avg: 0.28054) | Speed: 0.66 batch/s
+[Epoch 005/010] Batch 0080/0427 | HeroLoss: 0.30518 (Avg: 0.28156) | Speed: 0.67 batch/s
+[Epoch 005/010] Batch 0090/0427 | HeroLoss: 0.30739 (Avg: 0.28139) | Speed: 0.67 batch/s
+[Epoch 005/010] Batch 0100/0427 | HeroLoss: 0.28539 (Avg: 0.28182) | Speed: 0.67 batch/s
+[Epoch 005/010] Batch 0110/0427 | HeroLoss: 0.31314 (Avg: 0.28309) | Speed: 0.68 batch/s
+[Epoch 005/010] Batch 0120/0427 | HeroLoss: 0.29860 (Avg: 0.28327) | Speed: 0.68 batch/s
+[Epoch 005/010] Batch 0130/0427 | HeroLoss: 0.32134 (Avg: 0.28330) | Speed: 0.68 batch/s
+[Epoch 005/010] Batch 0140/0427 | HeroLoss: 0.26922 (Avg: 0.28223) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0150/0427 | HeroLoss: 0.25733 (Avg: 0.28190) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0160/0427 | HeroLoss: 0.30148 (Avg: 0.28199) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0170/0427 | HeroLoss: 0.24751 (Avg: 0.28177) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0180/0427 | HeroLoss: 0.27097 (Avg: 0.28108) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0190/0427 | HeroLoss: 0.26748 (Avg: 0.28132) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0200/0427 | HeroLoss: 0.28323 (Avg: 0.28180) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0210/0427 | HeroLoss: 0.30065 (Avg: 0.28214) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0220/0427 | HeroLoss: 0.32897 (Avg: 0.28217) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0230/0427 | HeroLoss: 0.29377 (Avg: 0.28276) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0240/0427 | HeroLoss: 0.30261 (Avg: 0.28321) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0250/0427 | HeroLoss: 0.30213 (Avg: 0.28301) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0260/0427 | HeroLoss: 0.25598 (Avg: 0.28284) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0270/0427 | HeroLoss: 0.26422 (Avg: 0.28283) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0280/0427 | HeroLoss: 0.25141 (Avg: 0.28334) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0290/0427 | HeroLoss: 0.28970 (Avg: 0.28323) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0300/0427 | HeroLoss: 0.31116 (Avg: 0.28306) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0310/0427 | HeroLoss: 0.29229 (Avg: 0.28289) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0320/0427 | HeroLoss: 0.30484 (Avg: 0.28329) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0330/0427 | HeroLoss: 0.26150 (Avg: 0.28319) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0340/0427 | HeroLoss: 0.24783 (Avg: 0.28285) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0350/0427 | HeroLoss: 0.26775 (Avg: 0.28287) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0360/0427 | HeroLoss: 0.25912 (Avg: 0.28274) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0370/0427 | HeroLoss: 0.30774 (Avg: 0.28249) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0380/0427 | HeroLoss: 0.28082 (Avg: 0.28266) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0390/0427 | HeroLoss: 0.27405 (Avg: 0.28244) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0400/0427 | HeroLoss: 0.32722 (Avg: 0.28268) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0410/0427 | HeroLoss: 0.26361 (Avg: 0.28278) | Speed: 0.69 batch/s
+[Epoch 005/010] Batch 0420/0427 | HeroLoss: 0.32430 (Avg: 0.28312) | Speed: 0.70 batch/s
+[Epoch 005/010] Batch 0427/0427 | HeroLoss: 0.29382 (Avg: 0.28311) | Speed: 0.70 batch/s
+--> [Epoch 005/010 Completed in 750.4s] Train Loss: 0.28311 | Val Loss: 0.30242 | Val PSNR: 21.82 dB | Val SSIM: 0.8730 | LR: 0.000101
+    *** NEW BEST PSNR: 21.82 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+    [Checkpoint Saved] -> checkpoints/heromamba\heromamba_epoch_005.pth
+[Epoch 006/010] Batch 0010/0427 | HeroLoss: 0.26897 (Avg: 0.27498) | Speed: 0.60 batch/s
+[Epoch 006/010] Batch 0020/0427 | HeroLoss: 0.28795 (Avg: 0.28087) | Speed: 0.66 batch/s
+[Epoch 006/010] Batch 0030/0427 | HeroLoss: 0.29986 (Avg: 0.28107) | Speed: 0.66 batch/s
+[Epoch 006/010] Batch 0040/0427 | HeroLoss: 0.31240 (Avg: 0.28129) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0050/0427 | HeroLoss: 0.25691 (Avg: 0.28254) | Speed: 0.67 batch/s
+[Epoch 006/010] Batch 0060/0427 | HeroLoss: 0.27467 (Avg: 0.28203) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0070/0427 | HeroLoss: 0.27493 (Avg: 0.28155) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0080/0427 | HeroLoss: 0.27654 (Avg: 0.28273) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0090/0427 | HeroLoss: 0.30246 (Avg: 0.28246) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0100/0427 | HeroLoss: 0.24887 (Avg: 0.28269) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0110/0427 | HeroLoss: 0.31705 (Avg: 0.28165) | Speed: 0.68 batch/s
+[Epoch 006/010] Batch 0120/0427 | HeroLoss: 0.25154 (Avg: 0.28113) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0130/0427 | HeroLoss: 0.28929 (Avg: 0.28068) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0140/0427 | HeroLoss: 0.25120 (Avg: 0.28007) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0150/0427 | HeroLoss: 0.28676 (Avg: 0.27996) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0160/0427 | HeroLoss: 0.29429 (Avg: 0.28072) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0170/0427 | HeroLoss: 0.26473 (Avg: 0.28093) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0180/0427 | HeroLoss: 0.30945 (Avg: 0.28107) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0190/0427 | HeroLoss: 0.26401 (Avg: 0.28113) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0200/0427 | HeroLoss: 0.25908 (Avg: 0.28006) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0210/0427 | HeroLoss: 0.26623 (Avg: 0.28000) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0220/0427 | HeroLoss: 0.26550 (Avg: 0.27959) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0230/0427 | HeroLoss: 0.30423 (Avg: 0.27962) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0240/0427 | HeroLoss: 0.28310 (Avg: 0.27949) | Speed: 0.70 batch/s
+[Epoch 006/010] Batch 0250/0427 | HeroLoss: 0.24630 (Avg: 0.27892) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0260/0427 | HeroLoss: 0.28669 (Avg: 0.27871) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0270/0427 | HeroLoss: 0.32197 (Avg: 0.27835) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0280/0427 | HeroLoss: 0.26092 (Avg: 0.27849) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0290/0427 | HeroLoss: 0.28508 (Avg: 0.27856) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0300/0427 | HeroLoss: 0.27713 (Avg: 0.27860) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0310/0427 | HeroLoss: 0.27174 (Avg: 0.27861) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0320/0427 | HeroLoss: 0.26492 (Avg: 0.27835) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0330/0427 | HeroLoss: 0.26191 (Avg: 0.27866) | Speed: 0.70 batch/s
+[Epoch 006/010] Batch 0340/0427 | HeroLoss: 0.35093 (Avg: 0.27898) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0350/0427 | HeroLoss: 0.31537 (Avg: 0.27923) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0360/0427 | HeroLoss: 0.29405 (Avg: 0.27896) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0370/0427 | HeroLoss: 0.23148 (Avg: 0.27886) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0380/0427 | HeroLoss: 0.23741 (Avg: 0.27871) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0390/0427 | HeroLoss: 0.26394 (Avg: 0.27869) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0400/0427 | HeroLoss: 0.30785 (Avg: 0.27869) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0410/0427 | HeroLoss: 0.27064 (Avg: 0.27860) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0420/0427 | HeroLoss: 0.28549 (Avg: 0.27846) | Speed: 0.69 batch/s
+[Epoch 006/010] Batch 0427/0427 | HeroLoss: 0.24399 (Avg: 0.27841) | Speed: 0.69 batch/s
+--> [Epoch 006/010 Completed in 754.2s] Train Loss: 0.27841 | Val Loss: 0.27931 | Val PSNR: 22.58 dB | Val SSIM: 0.8859 | LR: 0.000070
+    *** NEW BEST PSNR: 22.58 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 007/010] Batch 0010/0427 | HeroLoss: 0.26849 (Avg: 0.27337) | Speed: 0.65 batch/s
+[Epoch 007/010] Batch 0020/0427 | HeroLoss: 0.27306 (Avg: 0.28036) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0030/0427 | HeroLoss: 0.27006 (Avg: 0.28237) | Speed: 0.65 batch/s
+[Epoch 007/010] Batch 0040/0427 | HeroLoss: 0.31508 (Avg: 0.28439) | Speed: 0.67 batch/s
+[Epoch 007/010] Batch 0050/0427 | HeroLoss: 0.30493 (Avg: 0.28230) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0060/0427 | HeroLoss: 0.27323 (Avg: 0.28029) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0070/0427 | HeroLoss: 0.26166 (Avg: 0.27821) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0080/0427 | HeroLoss: 0.26845 (Avg: 0.27910) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0090/0427 | HeroLoss: 0.25690 (Avg: 0.27863) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0100/0427 | HeroLoss: 0.28392 (Avg: 0.27775) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0110/0427 | HeroLoss: 0.26086 (Avg: 0.27635) | Speed: 0.69 batch/s
+[Epoch 007/010] Batch 0120/0427 | HeroLoss: 0.28909 (Avg: 0.27745) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0130/0427 | HeroLoss: 0.26079 (Avg: 0.27706) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0140/0427 | HeroLoss: 0.27046 (Avg: 0.27764) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0150/0427 | HeroLoss: 0.29030 (Avg: 0.27765) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0160/0427 | HeroLoss: 0.25678 (Avg: 0.27712) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0170/0427 | HeroLoss: 0.25959 (Avg: 0.27660) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0180/0427 | HeroLoss: 0.27462 (Avg: 0.27601) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0190/0427 | HeroLoss: 0.26911 (Avg: 0.27542) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0200/0427 | HeroLoss: 0.25724 (Avg: 0.27538) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0210/0427 | HeroLoss: 0.24904 (Avg: 0.27491) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0220/0427 | HeroLoss: 0.27411 (Avg: 0.27491) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0230/0427 | HeroLoss: 0.23815 (Avg: 0.27469) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0240/0427 | HeroLoss: 0.26599 (Avg: 0.27438) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0250/0427 | HeroLoss: 0.30682 (Avg: 0.27503) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0260/0427 | HeroLoss: 0.26468 (Avg: 0.27532) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0270/0427 | HeroLoss: 0.30074 (Avg: 0.27542) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0280/0427 | HeroLoss: 0.27431 (Avg: 0.27527) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0290/0427 | HeroLoss: 0.25001 (Avg: 0.27501) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0300/0427 | HeroLoss: 0.27699 (Avg: 0.27486) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0310/0427 | HeroLoss: 0.28447 (Avg: 0.27472) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0320/0427 | HeroLoss: 0.28735 (Avg: 0.27485) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0330/0427 | HeroLoss: 0.26260 (Avg: 0.27486) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0340/0427 | HeroLoss: 0.28663 (Avg: 0.27488) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0350/0427 | HeroLoss: 0.24834 (Avg: 0.27461) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0360/0427 | HeroLoss: 0.25342 (Avg: 0.27461) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0370/0427 | HeroLoss: 0.26089 (Avg: 0.27427) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0380/0427 | HeroLoss: 0.27459 (Avg: 0.27420) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0390/0427 | HeroLoss: 0.27593 (Avg: 0.27421) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0400/0427 | HeroLoss: 0.27378 (Avg: 0.27407) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0410/0427 | HeroLoss: 0.28383 (Avg: 0.27424) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0420/0427 | HeroLoss: 0.30645 (Avg: 0.27425) | Speed: 0.68 batch/s
+[Epoch 007/010] Batch 0427/0427 | HeroLoss: 0.24641 (Avg: 0.27438) | Speed: 0.68 batch/s
+--> [Epoch 007/010 Completed in 758.3s] Train Loss: 0.27438 | Val Loss: 0.28114 | Val PSNR: 22.66 dB | Val SSIM: 0.8873 | LR: 0.000042
+    *** NEW BEST PSNR: 22.66 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 008/010] Batch 0010/0427 | HeroLoss: 0.28038 (Avg: 0.27285) | Speed: 0.73 batch/s
+[Epoch 008/010] Batch 0020/0427 | HeroLoss: 0.29495 (Avg: 0.27215) | Speed: 0.73 batch/s
+[Epoch 008/010] Batch 0030/0427 | HeroLoss: 0.28924 (Avg: 0.27470) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0040/0427 | HeroLoss: 0.27559 (Avg: 0.27504) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0050/0427 | HeroLoss: 0.27601 (Avg: 0.27485) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0060/0427 | HeroLoss: 0.25718 (Avg: 0.27439) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0070/0427 | HeroLoss: 0.24570 (Avg: 0.27372) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0080/0427 | HeroLoss: 0.25593 (Avg: 0.27313) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0090/0427 | HeroLoss: 0.23589 (Avg: 0.27272) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0100/0427 | HeroLoss: 0.25860 (Avg: 0.27174) | Speed: 0.72 batch/s
+[Epoch 008/010] Batch 0110/0427 | HeroLoss: 0.27417 (Avg: 0.27260) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0120/0427 | HeroLoss: 0.28039 (Avg: 0.27276) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0130/0427 | HeroLoss: 0.28351 (Avg: 0.27254) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0140/0427 | HeroLoss: 0.24776 (Avg: 0.27226) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0150/0427 | HeroLoss: 0.25207 (Avg: 0.27207) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0160/0427 | HeroLoss: 0.26083 (Avg: 0.27168) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0170/0427 | HeroLoss: 0.25234 (Avg: 0.27135) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0180/0427 | HeroLoss: 0.25176 (Avg: 0.27153) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0190/0427 | HeroLoss: 0.30583 (Avg: 0.27128) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0200/0427 | HeroLoss: 0.29971 (Avg: 0.27069) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0210/0427 | HeroLoss: 0.26313 (Avg: 0.27060) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0220/0427 | HeroLoss: 0.27279 (Avg: 0.27071) | Speed: 0.71 batch/s
+[Epoch 008/010] Batch 0230/0427 | HeroLoss: 0.25263 (Avg: 0.27109) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0240/0427 | HeroLoss: 0.27548 (Avg: 0.27110) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0250/0427 | HeroLoss: 0.28276 (Avg: 0.27110) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0260/0427 | HeroLoss: 0.25923 (Avg: 0.27116) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0270/0427 | HeroLoss: 0.26872 (Avg: 0.27090) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0280/0427 | HeroLoss: 0.27308 (Avg: 0.27086) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0290/0427 | HeroLoss: 0.23650 (Avg: 0.27026) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0300/0427 | HeroLoss: 0.27567 (Avg: 0.27022) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0310/0427 | HeroLoss: 0.27415 (Avg: 0.27019) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0320/0427 | HeroLoss: 0.23775 (Avg: 0.26981) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0330/0427 | HeroLoss: 0.25996 (Avg: 0.27005) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0340/0427 | HeroLoss: 0.26463 (Avg: 0.26988) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0350/0427 | HeroLoss: 0.26331 (Avg: 0.27013) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0360/0427 | HeroLoss: 0.26527 (Avg: 0.27007) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0370/0427 | HeroLoss: 0.28359 (Avg: 0.27003) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0380/0427 | HeroLoss: 0.28630 (Avg: 0.27012) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0390/0427 | HeroLoss: 0.26781 (Avg: 0.27003) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0400/0427 | HeroLoss: 0.27567 (Avg: 0.27012) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0410/0427 | HeroLoss: 0.25434 (Avg: 0.26987) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0420/0427 | HeroLoss: 0.25055 (Avg: 0.27000) | Speed: 0.70 batch/s
+[Epoch 008/010] Batch 0427/0427 | HeroLoss: 0.29008 (Avg: 0.26998) | Speed: 0.70 batch/s
+--> [Epoch 008/010 Completed in 743.9s] Train Loss: 0.26998 | Val Loss: 0.27395 | Val PSNR: 23.01 dB | Val SSIM: 0.8896 | LR: 0.000020
+    *** NEW BEST PSNR: 23.01 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 009/010] Batch 0010/0427 | HeroLoss: 0.26023 (Avg: 0.27305) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0020/0427 | HeroLoss: 0.29181 (Avg: 0.27890) | Speed: 0.72 batch/s
+[Epoch 009/010] Batch 0030/0427 | HeroLoss: 0.25104 (Avg: 0.27749) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0040/0427 | HeroLoss: 0.27009 (Avg: 0.27627) | Speed: 0.72 batch/s
+[Epoch 009/010] Batch 0050/0427 | HeroLoss: 0.29133 (Avg: 0.27579) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0060/0427 | HeroLoss: 0.30239 (Avg: 0.27370) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0070/0427 | HeroLoss: 0.29131 (Avg: 0.27294) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0080/0427 | HeroLoss: 0.23919 (Avg: 0.27222) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0090/0427 | HeroLoss: 0.29669 (Avg: 0.27009) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0100/0427 | HeroLoss: 0.24835 (Avg: 0.26945) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0110/0427 | HeroLoss: 0.27843 (Avg: 0.26911) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0120/0427 | HeroLoss: 0.29233 (Avg: 0.26922) | Speed: 0.71 batch/s
+[Epoch 009/010] Batch 0130/0427 | HeroLoss: 0.25133 (Avg: 0.26861) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0140/0427 | HeroLoss: 0.34176 (Avg: 0.26838) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0150/0427 | HeroLoss: 0.25708 (Avg: 0.26849) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0160/0427 | HeroLoss: 0.28074 (Avg: 0.26924) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0170/0427 | HeroLoss: 0.28231 (Avg: 0.26974) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0180/0427 | HeroLoss: 0.28446 (Avg: 0.26970) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0190/0427 | HeroLoss: 0.27922 (Avg: 0.26991) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0200/0427 | HeroLoss: 0.24893 (Avg: 0.26971) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0210/0427 | HeroLoss: 0.23826 (Avg: 0.26977) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0220/0427 | HeroLoss: 0.25230 (Avg: 0.26906) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0230/0427 | HeroLoss: 0.26686 (Avg: 0.26924) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0240/0427 | HeroLoss: 0.23423 (Avg: 0.26928) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0250/0427 | HeroLoss: 0.25473 (Avg: 0.26926) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0260/0427 | HeroLoss: 0.30085 (Avg: 0.26906) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0270/0427 | HeroLoss: 0.28632 (Avg: 0.26926) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0280/0427 | HeroLoss: 0.29011 (Avg: 0.26897) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0290/0427 | HeroLoss: 0.26245 (Avg: 0.26908) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0300/0427 | HeroLoss: 0.26394 (Avg: 0.26869) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0310/0427 | HeroLoss: 0.23757 (Avg: 0.26860) | Speed: 0.69 batch/s
+[Epoch 009/010] Batch 0320/0427 | HeroLoss: 0.29200 (Avg: 0.26897) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0330/0427 | HeroLoss: 0.26265 (Avg: 0.26899) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0340/0427 | HeroLoss: 0.24556 (Avg: 0.26893) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0350/0427 | HeroLoss: 0.25739 (Avg: 0.26860) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0360/0427 | HeroLoss: 0.25211 (Avg: 0.26841) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0370/0427 | HeroLoss: 0.23210 (Avg: 0.26784) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0380/0427 | HeroLoss: 0.27868 (Avg: 0.26779) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0390/0427 | HeroLoss: 0.28762 (Avg: 0.26792) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0400/0427 | HeroLoss: 0.24276 (Avg: 0.26781) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0410/0427 | HeroLoss: 0.27131 (Avg: 0.26762) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0420/0427 | HeroLoss: 0.25715 (Avg: 0.26766) | Speed: 0.70 batch/s
+[Epoch 009/010] Batch 0427/0427 | HeroLoss: 0.27333 (Avg: 0.26776) | Speed: 0.70 batch/s
+--> [Epoch 009/010 Completed in 751.6s] Train Loss: 0.26776 | Val Loss: 0.27095 | Val PSNR: 23.23 dB | Val SSIM: 0.8927 | LR: 0.000006
+    *** NEW BEST PSNR: 23.23 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+[Epoch 010/010] Batch 0010/0427 | HeroLoss: 0.26776 (Avg: 0.27683) | Speed: 0.67 batch/s
+[Epoch 010/010] Batch 0020/0427 | HeroLoss: 0.26796 (Avg: 0.27690) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0030/0427 | HeroLoss: 0.25508 (Avg: 0.27205) | Speed: 0.70 batch/s
+[Epoch 010/010] Batch 0040/0427 | HeroLoss: 0.24097 (Avg: 0.26972) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0050/0427 | HeroLoss: 0.27269 (Avg: 0.26806) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0060/0427 | HeroLoss: 0.26748 (Avg: 0.26716) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0070/0427 | HeroLoss: 0.26021 (Avg: 0.26587) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0080/0427 | HeroLoss: 0.29441 (Avg: 0.26534) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0090/0427 | HeroLoss: 0.27348 (Avg: 0.26499) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0100/0427 | HeroLoss: 0.26909 (Avg: 0.26492) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0110/0427 | HeroLoss: 0.27559 (Avg: 0.26494) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0120/0427 | HeroLoss: 0.25534 (Avg: 0.26549) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0130/0427 | HeroLoss: 0.24284 (Avg: 0.26503) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0140/0427 | HeroLoss: 0.26269 (Avg: 0.26450) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0150/0427 | HeroLoss: 0.24175 (Avg: 0.26441) | Speed: 0.68 batch/s
+[Epoch 010/010] Batch 0160/0427 | HeroLoss: 0.26296 (Avg: 0.26447) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0170/0427 | HeroLoss: 0.25278 (Avg: 0.26458) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0180/0427 | HeroLoss: 0.22933 (Avg: 0.26459) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0190/0427 | HeroLoss: 0.23301 (Avg: 0.26472) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0200/0427 | HeroLoss: 0.26222 (Avg: 0.26482) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0210/0427 | HeroLoss: 0.29478 (Avg: 0.26489) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0220/0427 | HeroLoss: 0.30009 (Avg: 0.26523) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0230/0427 | HeroLoss: 0.25870 (Avg: 0.26540) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0240/0427 | HeroLoss: 0.27360 (Avg: 0.26628) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0250/0427 | HeroLoss: 0.26466 (Avg: 0.26623) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0260/0427 | HeroLoss: 0.28489 (Avg: 0.26630) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0270/0427 | HeroLoss: 0.28381 (Avg: 0.26654) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0280/0427 | HeroLoss: 0.25534 (Avg: 0.26608) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0290/0427 | HeroLoss: 0.27107 (Avg: 0.26600) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0300/0427 | HeroLoss: 0.29860 (Avg: 0.26601) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0310/0427 | HeroLoss: 0.25372 (Avg: 0.26587) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0320/0427 | HeroLoss: 0.25491 (Avg: 0.26593) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0330/0427 | HeroLoss: 0.25684 (Avg: 0.26573) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0340/0427 | HeroLoss: 0.26393 (Avg: 0.26538) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0350/0427 | HeroLoss: 0.24770 (Avg: 0.26564) | Speed: 0.70 batch/s
+[Epoch 010/010] Batch 0360/0427 | HeroLoss: 0.24822 (Avg: 0.26547) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0370/0427 | HeroLoss: 0.23949 (Avg: 0.26536) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0380/0427 | HeroLoss: 0.26126 (Avg: 0.26521) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0390/0427 | HeroLoss: 0.24370 (Avg: 0.26539) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0400/0427 | HeroLoss: 0.24645 (Avg: 0.26535) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0410/0427 | HeroLoss: 0.27176 (Avg: 0.26540) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0420/0427 | HeroLoss: 0.26780 (Avg: 0.26568) | Speed: 0.69 batch/s
+[Epoch 010/010] Batch 0427/0427 | HeroLoss: 0.26484 (Avg: 0.26571) | Speed: 0.69 batch/s
+--> [Epoch 010/010 Completed in 754.5s] Train Loss: 0.26571 | Val Loss: 0.26847 | Val PSNR: 23.30 dB | Val SSIM: 0.8935 | LR: 0.000001
+    *** NEW BEST PSNR: 23.30 dB -> Saved to checkpoints/heromamba\heromamba_best.pth ***
+    [Checkpoint Saved] -> checkpoints/heromamba\heromamba_epoch_010.pth
+
+ Training Complete!
+ Best Validation PSNR: 23.30 dB
+ Best Checkpoint:     E:\sem5_project\checkpoints\heromamba\heromamba_best.pth
+
+[Done] Training finished. Full logs saved at: E:\sem5_project\logs\heromamba_train_20261003_102744.log

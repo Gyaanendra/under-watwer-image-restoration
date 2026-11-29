@@ -1,0 +1,61 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-11-11 23:59:50
+ Log File:  E:\sem5_project\logs\paper_exact\watermamba_paper_20261111_235950.log
+================================================================================
+
+====================================================================================
+ EXACT PAPER RUNNER: WATERMAMBA_PAPER
+ Device:       cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:   256x256 | Scan Mode: 1d (Exact Paper 4-Way)
+ Batch Size:   2 x GradAccum 1 = Effective Batch 2
+ Mixed Prec:   BF16 Autocast (S6 in FP32)
+ Time Budget:  15.00 hours | Target Max Epochs: 750
+====================================================================================
+[CUDA-SSM Self-Check] Fwd max diff: 7.63e-06 | Bwd max rel diff: 4.35e-07
+[CUDA-SSM] Fast CUDA selective scan wired into WaterMamba & HeroMamba (scan_mode='1d').
+ Architecture: WaterMamba (arXiv:2405.08419) | 1D 4-Way SOSS + CCOSS + MSFFN + L1
+ Parameters:   9.929 M
+Loaded 3423 pairs for split 'train' from LSUI
+Loaded 427 pairs for split 'val' from LSUI
+Loaded 429 pairs for split 'test' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 3300.7 MB (3.22 GB)
+  [Epoch 001/750] Batch 0100/1711 | Loss: 0.05723 (Avg: 0.09538) | Speed: 0.67 batch/s
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 415, in <module>
+    main()
+    ~~~~^^
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 295, in main
+    train_loss = train_one_epoch(
+        net=net,
+    ...<11 lines>...
+        max_vram_gb=args.max_vram_gb,
+    )
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 92, in train_one_epoch
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\GYANENDRA\Miniconda3\envs\soup_env_314\Lib\site-packages\torch\autograd\graph.py", line 979, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+KeyboardInterrupt

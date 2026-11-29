@@ -1,0 +1,238 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-11-12 00:08:14
+ Log File:  E:\sem5_project\logs\paper_exact\watermamba_paper_20261112_000814.log
+================================================================================
+
+====================================================================================
+ EXACT PAPER RUNNER: WATERMAMBA_PAPER
+ Device:       cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:   256x256 | Scan Mode: 1d (Exact Paper 4-Way)
+ Batch Size:   2 x GradAccum 1 = Effective Batch 2
+ Mixed Prec:   BF16 Autocast (S6 in FP32)
+ Time Budget:  15.00 hours | Target Max Epochs: 10
+====================================================================================
+[CUDA-SSM Self-Check] Fwd max diff: 7.63e-06 | Bwd max rel diff: 4.35e-07
+[CUDA-SSM] Fast CUDA selective scan wired into WaterMamba & HeroMamba (scan_mode='1d').
+ Architecture: WaterMamba (arXiv:2405.08419) | 1D 4-Way SOSS + CCOSS + MSFFN + L1
+ Parameters:   9.929 M
+Loaded 3423 pairs for split 'train' from LSUI
+Loaded 427 pairs for split 'val' from LSUI
+Loaded 429 pairs for split 'test' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 3300.7 MB (3.22 GB)
+  [Epoch 001/010] Batch 0100/1711 | Loss: 0.05713 (Avg: 0.09538) | Speed: 0.74 batch/s
+  [Epoch 001/010] Batch 0200/1711 | Loss: 0.06364 (Avg: 0.09040) | Speed: 0.71 batch/s
+  [Epoch 001/010] Batch 0300/1711 | Loss: 0.11234 (Avg: 0.08524) | Speed: 0.68 batch/s
+  [Epoch 001/010] Batch 0400/1711 | Loss: 0.06489 (Avg: 0.08170) | Speed: 0.68 batch/s
+  [Epoch 001/010] Batch 0500/1711 | Loss: 0.07221 (Avg: 0.08024) | Speed: 0.67 batch/s
+  [Epoch 001/010] Batch 0600/1711 | Loss: 0.08289 (Avg: 0.07845) | Speed: 0.67 batch/s
+  [Epoch 001/010] Batch 0700/1711 | Loss: 0.08467 (Avg: 0.07639) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 0800/1711 | Loss: 0.05800 (Avg: 0.07601) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 0900/1711 | Loss: 0.06485 (Avg: 0.07489) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1000/1711 | Loss: 0.12493 (Avg: 0.07461) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1100/1711 | Loss: 0.04671 (Avg: 0.07398) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1200/1711 | Loss: 0.07383 (Avg: 0.07357) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1300/1711 | Loss: 0.11389 (Avg: 0.07314) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1400/1711 | Loss: 0.05648 (Avg: 0.07268) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1500/1711 | Loss: 0.08084 (Avg: 0.07206) | Speed: 0.66 batch/s
+  [Epoch 001/010] Batch 1600/1711 | Loss: 0.05057 (Avg: 0.07169) | Speed: 0.65 batch/s
+  [Epoch 001/010] Batch 1700/1711 | Loss: 0.03855 (Avg: 0.07116) | Speed: 0.65 batch/s
+  [Epoch 001/010] Batch 1711/1711 | Loss: 0.07432 (Avg: 0.07109) | Speed: 0.65 batch/s
+--> [Epoch 001/010 | 2734.3s | Elapsed: 0.76h | Rem: 14.24h] Train Loss: 0.07109 | Val PSNR: 22.67 dB (MM: 25.98) | Val SSIM: 0.8668 | LR: 9.76e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 22.67 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 002/010] Batch 0100/1711 | Loss: 0.05523 (Avg: 0.06329) | Speed: 0.67 batch/s
+  [Epoch 002/010] Batch 0200/1711 | Loss: 0.07736 (Avg: 0.06338) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0300/1711 | Loss: 0.04035 (Avg: 0.06325) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0400/1711 | Loss: 0.08748 (Avg: 0.06383) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0500/1711 | Loss: 0.04747 (Avg: 0.06373) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0600/1711 | Loss: 0.04323 (Avg: 0.06256) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0700/1711 | Loss: 0.05208 (Avg: 0.06230) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0800/1711 | Loss: 0.04411 (Avg: 0.06150) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 0900/1711 | Loss: 0.07108 (Avg: 0.06114) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1000/1711 | Loss: 0.09001 (Avg: 0.06119) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1100/1711 | Loss: 0.05341 (Avg: 0.06098) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1200/1711 | Loss: 0.04740 (Avg: 0.06060) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1300/1711 | Loss: 0.09658 (Avg: 0.06049) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1400/1711 | Loss: 0.03411 (Avg: 0.06038) | Speed: 0.65 batch/s
+  [Epoch 002/010] Batch 1500/1711 | Loss: 0.04210 (Avg: 0.06010) | Speed: 0.65 batch/s
+  [Epoch 002/010] Batch 1600/1711 | Loss: 0.08189 (Avg: 0.06001) | Speed: 0.65 batch/s
+  [Epoch 002/010] Batch 1700/1711 | Loss: 0.04434 (Avg: 0.05989) | Speed: 0.66 batch/s
+  [Epoch 002/010] Batch 1711/1711 | Loss: 0.04754 (Avg: 0.05985) | Speed: 0.66 batch/s
+--> [Epoch 002/010 | 2724.4s | Elapsed: 1.52h | Rem: 13.48h] Train Loss: 0.05985 | Val PSNR: 23.96 dB (MM: 26.72) | Val SSIM: 0.8731 | LR: 9.05e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 23.96 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 003/010] Batch 0100/1711 | Loss: 0.06328 (Avg: 0.05779) | Speed: 0.68 batch/s
+  [Epoch 003/010] Batch 0200/1711 | Loss: 0.05593 (Avg: 0.05666) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0300/1711 | Loss: 0.05862 (Avg: 0.05575) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0400/1711 | Loss: 0.10244 (Avg: 0.05457) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0500/1711 | Loss: 0.03954 (Avg: 0.05401) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0600/1711 | Loss: 0.06405 (Avg: 0.05363) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0700/1711 | Loss: 0.04165 (Avg: 0.05400) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0800/1711 | Loss: 0.04367 (Avg: 0.05432) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 0900/1711 | Loss: 0.03975 (Avg: 0.05438) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1000/1711 | Loss: 0.05011 (Avg: 0.05437) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1100/1711 | Loss: 0.06544 (Avg: 0.05444) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1200/1711 | Loss: 0.04917 (Avg: 0.05446) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1300/1711 | Loss: 0.08652 (Avg: 0.05441) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1400/1711 | Loss: 0.05581 (Avg: 0.05403) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1500/1711 | Loss: 0.04658 (Avg: 0.05387) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1600/1711 | Loss: 0.07456 (Avg: 0.05377) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1700/1711 | Loss: 0.04764 (Avg: 0.05378) | Speed: 0.66 batch/s
+  [Epoch 003/010] Batch 1711/1711 | Loss: 0.08102 (Avg: 0.05378) | Speed: 0.66 batch/s
+--> [Epoch 003/010 | 2692.6s | Elapsed: 2.26h | Rem: 12.74h] Train Loss: 0.05378 | Val PSNR: 24.54 dB (MM: 27.69) | Val SSIM: 0.8913 | LR: 7.96e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 24.54 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 004/010] Batch 0100/1711 | Loss: 0.05612 (Avg: 0.04788) | Speed: 0.68 batch/s
+  [Epoch 004/010] Batch 0200/1711 | Loss: 0.04463 (Avg: 0.05028) | Speed: 0.67 batch/s
+  [Epoch 004/010] Batch 0300/1711 | Loss: 0.06154 (Avg: 0.04969) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0400/1711 | Loss: 0.08759 (Avg: 0.04951) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0500/1711 | Loss: 0.06994 (Avg: 0.04948) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0600/1711 | Loss: 0.03723 (Avg: 0.04961) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0700/1711 | Loss: 0.04450 (Avg: 0.04971) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0800/1711 | Loss: 0.06160 (Avg: 0.04993) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 0900/1711 | Loss: 0.03271 (Avg: 0.04992) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1000/1711 | Loss: 0.07815 (Avg: 0.04961) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1100/1711 | Loss: 0.02879 (Avg: 0.04929) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1200/1711 | Loss: 0.04125 (Avg: 0.04902) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1300/1711 | Loss: 0.03411 (Avg: 0.04883) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1400/1711 | Loss: 0.04408 (Avg: 0.04887) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1500/1711 | Loss: 0.02525 (Avg: 0.04880) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1600/1711 | Loss: 0.07863 (Avg: 0.04862) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1700/1711 | Loss: 0.02998 (Avg: 0.04871) | Speed: 0.66 batch/s
+  [Epoch 004/010] Batch 1711/1711 | Loss: 0.03968 (Avg: 0.04866) | Speed: 0.66 batch/s
+--> [Epoch 004/010 | 2706.5s | Elapsed: 3.02h | Rem: 11.98h] Train Loss: 0.04866 | Val PSNR: 25.43 dB (MM: 28.27) | Val SSIM: 0.8997 | LR: 6.58e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 25.43 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 005/010] Batch 0100/1711 | Loss: 0.06431 (Avg: 0.04955) | Speed: 0.70 batch/s
+  [Epoch 005/010] Batch 0200/1711 | Loss: 0.04435 (Avg: 0.04570) | Speed: 0.68 batch/s
+  [Epoch 005/010] Batch 0300/1711 | Loss: 0.02864 (Avg: 0.04508) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0400/1711 | Loss: 0.04455 (Avg: 0.04538) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0500/1711 | Loss: 0.04655 (Avg: 0.04489) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0600/1711 | Loss: 0.05062 (Avg: 0.04582) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0700/1711 | Loss: 0.04156 (Avg: 0.04618) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0800/1711 | Loss: 0.03831 (Avg: 0.04588) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 0900/1711 | Loss: 0.03848 (Avg: 0.04539) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1000/1711 | Loss: 0.04279 (Avg: 0.04560) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1100/1711 | Loss: 0.04439 (Avg: 0.04559) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1200/1711 | Loss: 0.05084 (Avg: 0.04569) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1300/1711 | Loss: 0.03683 (Avg: 0.04570) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1400/1711 | Loss: 0.03243 (Avg: 0.04560) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1500/1711 | Loss: 0.04639 (Avg: 0.04563) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1600/1711 | Loss: 0.03309 (Avg: 0.04549) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1700/1711 | Loss: 0.03990 (Avg: 0.04544) | Speed: 0.67 batch/s
+  [Epoch 005/010] Batch 1711/1711 | Loss: 0.04183 (Avg: 0.04549) | Speed: 0.67 batch/s
+--> [Epoch 005/010 | 2653.3s | Elapsed: 3.75h | Rem: 11.25h] Train Loss: 0.04549 | Val PSNR: 25.62 dB (MM: 28.30) | Val SSIM: 0.8984 | LR: 5.05e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 25.62 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 006/010] Batch 0100/1711 | Loss: 0.03253 (Avg: 0.04542) | Speed: 0.70 batch/s
+  [Epoch 006/010] Batch 0200/1711 | Loss: 0.03120 (Avg: 0.04426) | Speed: 0.70 batch/s
+  [Epoch 006/010] Batch 0300/1711 | Loss: 0.03774 (Avg: 0.04416) | Speed: 0.68 batch/s
+  [Epoch 006/010] Batch 0400/1711 | Loss: 0.05747 (Avg: 0.04382) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 0500/1711 | Loss: 0.03776 (Avg: 0.04385) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 0600/1711 | Loss: 0.05273 (Avg: 0.04375) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 0700/1711 | Loss: 0.04208 (Avg: 0.04357) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 0800/1711 | Loss: 0.04313 (Avg: 0.04356) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 0900/1711 | Loss: 0.02638 (Avg: 0.04330) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1000/1711 | Loss: 0.03478 (Avg: 0.04327) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1100/1711 | Loss: 0.03734 (Avg: 0.04320) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1200/1711 | Loss: 0.02786 (Avg: 0.04305) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1300/1711 | Loss: 0.02527 (Avg: 0.04299) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1400/1711 | Loss: 0.03398 (Avg: 0.04296) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1500/1711 | Loss: 0.03491 (Avg: 0.04301) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1600/1711 | Loss: 0.04112 (Avg: 0.04283) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1700/1711 | Loss: 0.04009 (Avg: 0.04290) | Speed: 0.67 batch/s
+  [Epoch 006/010] Batch 1711/1711 | Loss: 0.03130 (Avg: 0.04288) | Speed: 0.67 batch/s
+--> [Epoch 006/010 | 2666.4s | Elapsed: 4.50h | Rem: 10.50h] Train Loss: 0.04288 | Val PSNR: 25.99 dB (MM: 28.66) | Val SSIM: 0.9055 | LR: 3.52e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 25.99 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 007/010] Batch 0100/1711 | Loss: 0.02673 (Avg: 0.03961) | Speed: 0.70 batch/s
+  [Epoch 007/010] Batch 0200/1711 | Loss: 0.02899 (Avg: 0.03927) | Speed: 0.69 batch/s
+  [Epoch 007/010] Batch 0300/1711 | Loss: 0.03668 (Avg: 0.03987) | Speed: 0.68 batch/s
+  [Epoch 007/010] Batch 0400/1711 | Loss: 0.03353 (Avg: 0.03985) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 0500/1711 | Loss: 0.06566 (Avg: 0.04008) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 0600/1711 | Loss: 0.02999 (Avg: 0.04036) | Speed: 0.68 batch/s
+  [Epoch 007/010] Batch 0700/1711 | Loss: 0.03804 (Avg: 0.04027) | Speed: 0.68 batch/s
+  [Epoch 007/010] Batch 0800/1711 | Loss: 0.04781 (Avg: 0.04043) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 0900/1711 | Loss: 0.03758 (Avg: 0.04034) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1000/1711 | Loss: 0.04295 (Avg: 0.04033) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1100/1711 | Loss: 0.04347 (Avg: 0.04024) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1200/1711 | Loss: 0.04663 (Avg: 0.04040) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1300/1711 | Loss: 0.03119 (Avg: 0.04030) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1400/1711 | Loss: 0.02960 (Avg: 0.04043) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1500/1711 | Loss: 0.04657 (Avg: 0.04041) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1600/1711 | Loss: 0.04341 (Avg: 0.04046) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1700/1711 | Loss: 0.03329 (Avg: 0.04036) | Speed: 0.67 batch/s
+  [Epoch 007/010] Batch 1711/1711 | Loss: 0.02376 (Avg: 0.04034) | Speed: 0.67 batch/s
+--> [Epoch 007/010 | 2643.5s | Elapsed: 5.23h | Rem: 9.77h] Train Loss: 0.04034 | Val PSNR: 26.61 dB (MM: 29.11) | Val SSIM: 0.9107 | LR: 2.14e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 26.61 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 008/010] Batch 0100/1711 | Loss: 0.03234 (Avg: 0.03969) | Speed: 0.68 batch/s
+  [Epoch 008/010] Batch 0200/1711 | Loss: 0.03313 (Avg: 0.03721) | Speed: 0.68 batch/s
+  [Epoch 008/010] Batch 0300/1711 | Loss: 0.04676 (Avg: 0.03773) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 0400/1711 | Loss: 0.09922 (Avg: 0.03835) | Speed: 0.68 batch/s
+  [Epoch 008/010] Batch 0500/1711 | Loss: 0.02495 (Avg: 0.03834) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 0600/1711 | Loss: 0.04315 (Avg: 0.03847) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 0700/1711 | Loss: 0.03303 (Avg: 0.03850) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 0800/1711 | Loss: 0.03517 (Avg: 0.03851) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 0900/1711 | Loss: 0.02460 (Avg: 0.03846) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1000/1711 | Loss: 0.06006 (Avg: 0.03864) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1100/1711 | Loss: 0.03949 (Avg: 0.03846) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1200/1711 | Loss: 0.03825 (Avg: 0.03862) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1300/1711 | Loss: 0.04338 (Avg: 0.03864) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1400/1711 | Loss: 0.03341 (Avg: 0.03856) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1500/1711 | Loss: 0.03630 (Avg: 0.03849) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1600/1711 | Loss: 0.02914 (Avg: 0.03838) | Speed: 0.67 batch/s
+  [Epoch 008/010] Batch 1700/1711 | Loss: 0.07966 (Avg: 0.03827) | Speed: 0.66 batch/s
+  [Epoch 008/010] Batch 1711/1711 | Loss: 0.02894 (Avg: 0.03829) | Speed: 0.66 batch/s
+--> [Epoch 008/010 | 2684.3s | Elapsed: 5.98h | Rem: 9.02h] Train Loss: 0.03829 | Val PSNR: 26.88 dB (MM: 29.22) | Val SSIM: 0.9117 | LR: 1.05e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 26.88 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 009/010] Batch 0100/1711 | Loss: 0.02964 (Avg: 0.03591) | Speed: 0.69 batch/s
+  [Epoch 009/010] Batch 0200/1711 | Loss: 0.03965 (Avg: 0.03533) | Speed: 0.67 batch/s
+  [Epoch 009/010] Batch 0300/1711 | Loss: 0.06439 (Avg: 0.03538) | Speed: 0.66 batch/s
+  [Epoch 009/010] Batch 0400/1711 | Loss: 0.02871 (Avg: 0.03582) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 0500/1711 | Loss: 0.03031 (Avg: 0.03634) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 0600/1711 | Loss: 0.03052 (Avg: 0.03638) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 0700/1711 | Loss: 0.03925 (Avg: 0.03624) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 0800/1711 | Loss: 0.03083 (Avg: 0.03622) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 0900/1711 | Loss: 0.02170 (Avg: 0.03611) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 1000/1711 | Loss: 0.06661 (Avg: 0.03628) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 1100/1711 | Loss: 0.04063 (Avg: 0.03640) | Speed: 0.65 batch/s
+  [Epoch 009/010] Batch 1200/1711 | Loss: 0.03662 (Avg: 0.03650) | Speed: 0.64 batch/s
+  [Epoch 009/010] Batch 1300/1711 | Loss: 0.03440 (Avg: 0.03659) | Speed: 0.64 batch/s
+  [Epoch 009/010] Batch 1400/1711 | Loss: 0.02595 (Avg: 0.03662) | Speed: 0.64 batch/s
+  [Epoch 009/010] Batch 1500/1711 | Loss: 0.02783 (Avg: 0.03675) | Speed: 0.64 batch/s
+  [Epoch 009/010] Batch 1600/1711 | Loss: 0.02858 (Avg: 0.03680) | Speed: 0.64 batch/s
+  [Epoch 009/010] Batch 1700/1711 | Loss: 0.03885 (Avg: 0.03672) | Speed: 0.63 batch/s
+  [Epoch 009/010] Batch 1711/1711 | Loss: 0.03956 (Avg: 0.03671) | Speed: 0.63 batch/s
+--> [Epoch 009/010 | 2817.7s | Elapsed: 6.76h | Rem: 8.24h] Train Loss: 0.03671 | Val PSNR: 27.01 dB (MM: 29.30) | Val SSIM: 0.9126 | LR: 3.42e-06
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 27.01 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+  [Epoch 010/010] Batch 0100/1711 | Loss: 0.08486 (Avg: 0.03620) | Speed: 0.62 batch/s
+  [Epoch 010/010] Batch 0200/1711 | Loss: 0.02620 (Avg: 0.03677) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0300/1711 | Loss: 0.01917 (Avg: 0.03682) | Speed: 0.60 batch/s
+  [Epoch 010/010] Batch 0400/1711 | Loss: 0.02456 (Avg: 0.03711) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0500/1711 | Loss: 0.05425 (Avg: 0.03664) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0600/1711 | Loss: 0.03379 (Avg: 0.03639) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0700/1711 | Loss: 0.04790 (Avg: 0.03606) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0800/1711 | Loss: 0.03514 (Avg: 0.03613) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 0900/1711 | Loss: 0.04370 (Avg: 0.03615) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1000/1711 | Loss: 0.03078 (Avg: 0.03608) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1100/1711 | Loss: 0.02472 (Avg: 0.03599) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1200/1711 | Loss: 0.02560 (Avg: 0.03610) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1300/1711 | Loss: 0.07697 (Avg: 0.03597) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1400/1711 | Loss: 0.03142 (Avg: 0.03588) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1500/1711 | Loss: 0.03183 (Avg: 0.03570) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1600/1711 | Loss: 0.02314 (Avg: 0.03573) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1700/1711 | Loss: 0.02260 (Avg: 0.03568) | Speed: 0.61 batch/s
+  [Epoch 010/010] Batch 1711/1711 | Loss: 0.06067 (Avg: 0.03571) | Speed: 0.61 batch/s
+--> [Epoch 010/010 | 2934.2s | Elapsed: 7.57h | Rem: 7.43h] Train Loss: 0.03571 | Val PSNR: 27.27 dB (MM: 29.44) | Val SSIM: 0.9136 | LR: 1.00e-06
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 27.27 dB -> checkpoints/paper_exact/watermamba_paper\best.pth
+
+[Schedule Complete] Reached target epoch 10.
+
+====================================================================================
+ FINAL LSUI TEST EVALUATION (429 Images): WATERMAMBA_PAPER
+====================================================================================
+ Best Epoch:         10
+ Total Train Time:   7.61 hours
+ Total Test Images:  429
+ Average PSNR:       27.14 dB
+ Mean-Matched PSNR:  29.67 dB
+ Average SSIM:       0.9132
+ Average Latency:    215.52 ms/img
+ Full Log Saved:     E:\sem5_project\logs\paper_exact\watermamba_paper_20261112_000814.log
+====================================================================================
+Saved test summary JSON -> checkpoints/paper_exact/watermamba_paper\test_results.json

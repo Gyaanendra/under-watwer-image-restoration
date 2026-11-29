@@ -1,0 +1,147 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-11-12 10:44:03
+ Log File:  E:\sem5_project\logs\paper_exact\heromamba_paper_20261112_104403.log
+================================================================================
+
+====================================================================================
+ EXACT PAPER RUNNER: HEROMAMBA_PAPER
+ Device:       cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:   256x256 | Scan Mode: 1d (Exact Paper 4-Way)
+ Batch Size:   4 x GradAccum 1 = Effective Batch 4
+ Mixed Prec:   Pure FP32
+ Time Budget:  15.00 hours | Target Max Epochs: 10
+====================================================================================
+[CUDA-SSM Self-Check] Fwd max diff: 7.63e-06 | Bwd max rel diff: 4.35e-07
+[CUDA-SSM] Fast CUDA selective scan wired into WaterMamba & HeroMamba (scan_mode='1d').
+ Architecture: Hero-Mamba (arXiv:2404.16266) | 1D 4-Way SS2D + FFT + Prior + HeroLoss
+ Parameters:   3.368 M
+Loaded 3423 pairs for split 'train' from LSUI
+Loaded 427 pairs for split 'val' from LSUI
+Loaded 429 pairs for split 'test' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 3084.4 MB (3.01 GB)
+  [Epoch 001/010] Batch 0100/0855 | Loss: 0.46268 (Avg: 0.37957) | Speed: 1.29 batch/s
+  [Epoch 001/010] Batch 0200/0855 | Loss: 0.31958 (Avg: 0.35973) | Speed: 1.14 batch/s
+  [Epoch 001/010] Batch 0300/0855 | Loss: 0.33426 (Avg: 0.34775) | Speed: 1.03 batch/s
+  [Epoch 001/010] Batch 0400/0855 | Loss: 0.33109 (Avg: 0.33900) | Speed: 1.01 batch/s
+  [Epoch 001/010] Batch 0500/0855 | Loss: 0.31403 (Avg: 0.33399) | Speed: 0.99 batch/s
+  [Epoch 001/010] Batch 0600/0855 | Loss: 0.34921 (Avg: 0.32915) | Speed: 0.99 batch/s
+  [Epoch 001/010] Batch 0700/0855 | Loss: 0.29612 (Avg: 0.32526) | Speed: 0.98 batch/s
+  [Epoch 001/010] Batch 0800/0855 | Loss: 0.34172 (Avg: 0.32215) | Speed: 0.97 batch/s
+  [Epoch 001/010] Batch 0855/0855 | Loss: 0.30826 (Avg: 0.32068) | Speed: 0.96 batch/s
+--> [Epoch 001/010 | 958.6s | Elapsed: 0.27h | Rem: 14.73h] Train Loss: 0.32068 | Val PSNR: 21.31 dB (MM: 24.18) | Val SSIM: 0.8633 | LR: 1.95e-04
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 21.31 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 002/010] Batch 0100/0855 | Loss: 0.33189 (Avg: 0.30299) | Speed: 0.97 batch/s
+  [Epoch 002/010] Batch 0200/0855 | Loss: 0.31610 (Avg: 0.29827) | Speed: 0.99 batch/s
+  [Epoch 002/010] Batch 0300/0855 | Loss: 0.29059 (Avg: 0.29750) | Speed: 0.99 batch/s
+  [Epoch 002/010] Batch 0400/0855 | Loss: 0.24804 (Avg: 0.29445) | Speed: 0.99 batch/s
+  [Epoch 002/010] Batch 0500/0855 | Loss: 0.25803 (Avg: 0.29435) | Speed: 0.97 batch/s
+  [Epoch 002/010] Batch 0600/0855 | Loss: 0.30103 (Avg: 0.29245) | Speed: 0.97 batch/s
+  [Epoch 002/010] Batch 0700/0855 | Loss: 0.31980 (Avg: 0.29055) | Speed: 0.96 batch/s
+  [Epoch 002/010] Batch 0800/0855 | Loss: 0.26785 (Avg: 0.28856) | Speed: 0.96 batch/s
+  [Epoch 002/010] Batch 0855/0855 | Loss: 0.30808 (Avg: 0.28756) | Speed: 0.95 batch/s
+--> [Epoch 002/010 | 963.8s | Elapsed: 0.53h | Rem: 14.47h] Train Loss: 0.28756 | Val PSNR: 22.18 dB (MM: 25.56) | Val SSIM: 0.8794 | LR: 1.81e-04
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 22.18 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 003/010] Batch 0100/0855 | Loss: 0.30417 (Avg: 0.28013) | Speed: 0.99 batch/s
+  [Epoch 003/010] Batch 0200/0855 | Loss: 0.25719 (Avg: 0.27879) | Speed: 0.95 batch/s
+  [Epoch 003/010] Batch 0300/0855 | Loss: 0.30117 (Avg: 0.27536) | Speed: 0.93 batch/s
+  [Epoch 003/010] Batch 0400/0855 | Loss: 0.24784 (Avg: 0.27498) | Speed: 0.94 batch/s
+  [Epoch 003/010] Batch 0500/0855 | Loss: 0.25842 (Avg: 0.27474) | Speed: 0.93 batch/s
+  [Epoch 003/010] Batch 0600/0855 | Loss: 0.31660 (Avg: 0.27409) | Speed: 0.93 batch/s
+  [Epoch 003/010] Batch 0700/0855 | Loss: 0.24854 (Avg: 0.27312) | Speed: 0.92 batch/s
+  [Epoch 003/010] Batch 0800/0855 | Loss: 0.30584 (Avg: 0.27240) | Speed: 0.92 batch/s
+  [Epoch 003/010] Batch 0855/0855 | Loss: 0.25501 (Avg: 0.27210) | Speed: 0.92 batch/s
+--> [Epoch 003/010 | 1000.8s | Elapsed: 0.81h | Rem: 14.19h] Train Loss: 0.27210 | Val PSNR: 22.54 dB (MM: 25.98) | Val SSIM: 0.8852 | LR: 1.59e-04
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 22.54 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 004/010] Batch 0100/0855 | Loss: 0.30966 (Avg: 0.26946) | Speed: 0.95 batch/s
+  [Epoch 004/010] Batch 0200/0855 | Loss: 0.25666 (Avg: 0.26767) | Speed: 0.91 batch/s
+  [Epoch 004/010] Batch 0300/0855 | Loss: 0.27113 (Avg: 0.26766) | Speed: 0.90 batch/s
+  [Epoch 004/010] Batch 0400/0855 | Loss: 0.22974 (Avg: 0.26709) | Speed: 0.90 batch/s
+  [Epoch 004/010] Batch 0500/0855 | Loss: 0.23604 (Avg: 0.26745) | Speed: 0.89 batch/s
+  [Epoch 004/010] Batch 0600/0855 | Loss: 0.27291 (Avg: 0.26633) | Speed: 0.90 batch/s
+  [Epoch 004/010] Batch 0700/0855 | Loss: 0.26376 (Avg: 0.26605) | Speed: 0.89 batch/s
+  [Epoch 004/010] Batch 0800/0855 | Loss: 0.22509 (Avg: 0.26535) | Speed: 0.89 batch/s
+  [Epoch 004/010] Batch 0855/0855 | Loss: 0.29428 (Avg: 0.26523) | Speed: 0.89 batch/s
+--> [Epoch 004/010 | 1031.0s | Elapsed: 1.10h | Rem: 13.90h] Train Loss: 0.26523 | Val PSNR: 22.82 dB (MM: 26.37) | Val SSIM: 0.8885 | LR: 1.31e-04
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 22.82 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 005/010] Batch 0100/0855 | Loss: 0.29543 (Avg: 0.26250) | Speed: 0.98 batch/s
+  [Epoch 005/010] Batch 0200/0855 | Loss: 0.24118 (Avg: 0.26244) | Speed: 0.94 batch/s
+  [Epoch 005/010] Batch 0300/0855 | Loss: 0.23629 (Avg: 0.26128) | Speed: 0.93 batch/s
+  [Epoch 005/010] Batch 0400/0855 | Loss: 0.25538 (Avg: 0.26198) | Speed: 0.91 batch/s
+  [Epoch 005/010] Batch 0500/0855 | Loss: 0.21053 (Avg: 0.26082) | Speed: 0.91 batch/s
+  [Epoch 005/010] Batch 0600/0855 | Loss: 0.21942 (Avg: 0.26066) | Speed: 0.89 batch/s
+  [Epoch 005/010] Batch 0700/0855 | Loss: 0.22921 (Avg: 0.26073) | Speed: 0.90 batch/s
+  [Epoch 005/010] Batch 0800/0855 | Loss: 0.22924 (Avg: 0.26017) | Speed: 0.89 batch/s
+  [Epoch 005/010] Batch 0855/0855 | Loss: 0.27827 (Avg: 0.26010) | Speed: 0.89 batch/s
+--> [Epoch 005/010 | 1033.1s | Elapsed: 1.39h | Rem: 13.61h] Train Loss: 0.26010 | Val PSNR: 23.23 dB (MM: 26.67) | Val SSIM: 0.8929 | LR: 1.01e-04
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 23.23 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 006/010] Batch 0100/0855 | Loss: 0.24596 (Avg: 0.25849) | Speed: 0.92 batch/s
+  [Epoch 006/010] Batch 0200/0855 | Loss: 0.32707 (Avg: 0.25726) | Speed: 0.91 batch/s
+  [Epoch 006/010] Batch 0300/0855 | Loss: 0.28643 (Avg: 0.25680) | Speed: 0.90 batch/s
+  [Epoch 006/010] Batch 0400/0855 | Loss: 0.25749 (Avg: 0.25669) | Speed: 0.90 batch/s
+  [Epoch 006/010] Batch 0500/0855 | Loss: 0.21779 (Avg: 0.25729) | Speed: 0.89 batch/s
+  [Epoch 006/010] Batch 0600/0855 | Loss: 0.23491 (Avg: 0.25706) | Speed: 0.89 batch/s
+  [Epoch 006/010] Batch 0700/0855 | Loss: 0.26869 (Avg: 0.25620) | Speed: 0.89 batch/s
+  [Epoch 006/010] Batch 0800/0855 | Loss: 0.26450 (Avg: 0.25646) | Speed: 0.89 batch/s
+  [Epoch 006/010] Batch 0855/0855 | Loss: 0.23197 (Avg: 0.25655) | Speed: 0.90 batch/s
+--> [Epoch 006/010 | 1020.4s | Elapsed: 1.67h | Rem: 13.33h] Train Loss: 0.25655 | Val PSNR: 23.28 dB (MM: 26.64) | Val SSIM: 0.8942 | LR: 6.98e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 23.28 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 007/010] Batch 0100/0855 | Loss: 0.22157 (Avg: 0.25305) | Speed: 0.94 batch/s
+  [Epoch 007/010] Batch 0200/0855 | Loss: 0.22856 (Avg: 0.25654) | Speed: 0.91 batch/s
+  [Epoch 007/010] Batch 0300/0855 | Loss: 0.25666 (Avg: 0.25492) | Speed: 0.90 batch/s
+  [Epoch 007/010] Batch 0400/0855 | Loss: 0.24885 (Avg: 0.25483) | Speed: 0.91 batch/s
+  [Epoch 007/010] Batch 0500/0855 | Loss: 0.23097 (Avg: 0.25343) | Speed: 0.90 batch/s
+  [Epoch 007/010] Batch 0600/0855 | Loss: 0.26559 (Avg: 0.25275) | Speed: 0.90 batch/s
+  [Epoch 007/010] Batch 0700/0855 | Loss: 0.24435 (Avg: 0.25278) | Speed: 0.90 batch/s
+  [Epoch 007/010] Batch 0800/0855 | Loss: 0.22615 (Avg: 0.25308) | Speed: 0.90 batch/s
+  [Epoch 007/010] Batch 0855/0855 | Loss: 0.25690 (Avg: 0.25344) | Speed: 0.91 batch/s
+--> [Epoch 007/010 | 1010.9s | Elapsed: 1.95h | Rem: 13.05h] Train Loss: 0.25344 | Val PSNR: 23.79 dB (MM: 26.91) | Val SSIM: 0.8992 | LR: 4.20e-05
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 23.79 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 008/010] Batch 0100/0855 | Loss: 0.26213 (Avg: 0.24349) | Speed: 0.94 batch/s
+  [Epoch 008/010] Batch 0200/0855 | Loss: 0.24044 (Avg: 0.24676) | Speed: 0.92 batch/s
+  [Epoch 008/010] Batch 0300/0855 | Loss: 0.23365 (Avg: 0.24770) | Speed: 0.91 batch/s
+  [Epoch 008/010] Batch 0400/0855 | Loss: 0.27867 (Avg: 0.24883) | Speed: 0.91 batch/s
+  [Epoch 008/010] Batch 0500/0855 | Loss: 0.23501 (Avg: 0.24968) | Speed: 0.90 batch/s
+  [Epoch 008/010] Batch 0600/0855 | Loss: 0.24626 (Avg: 0.24934) | Speed: 0.90 batch/s
+  [Epoch 008/010] Batch 0700/0855 | Loss: 0.23312 (Avg: 0.24925) | Speed: 0.90 batch/s
+  [Epoch 008/010] Batch 0800/0855 | Loss: 0.24769 (Avg: 0.24925) | Speed: 0.90 batch/s
+  [Epoch 008/010] Batch 0855/0855 | Loss: 0.23610 (Avg: 0.24973) | Speed: 0.90 batch/s
+--> [Epoch 008/010 | 1018.5s | Elapsed: 2.23h | Rem: 12.77h] Train Loss: 0.24973 | Val PSNR: 23.75 dB (MM: 26.96) | Val SSIM: 0.8997 | LR: 2.00e-05
+  [Epoch 009/010] Batch 0100/0855 | Loss: 0.23727 (Avg: 0.24608) | Speed: 0.98 batch/s
+  [Epoch 009/010] Batch 0200/0855 | Loss: 0.22003 (Avg: 0.24841) | Speed: 0.91 batch/s
+  [Epoch 009/010] Batch 0300/0855 | Loss: 0.26183 (Avg: 0.24776) | Speed: 0.90 batch/s
+  [Epoch 009/010] Batch 0400/0855 | Loss: 0.23358 (Avg: 0.24934) | Speed: 0.91 batch/s
+  [Epoch 009/010] Batch 0500/0855 | Loss: 0.24986 (Avg: 0.24838) | Speed: 0.91 batch/s
+  [Epoch 009/010] Batch 0600/0855 | Loss: 0.26513 (Avg: 0.24796) | Speed: 0.91 batch/s
+  [Epoch 009/010] Batch 0700/0855 | Loss: 0.23176 (Avg: 0.24765) | Speed: 0.90 batch/s
+  [Epoch 009/010] Batch 0800/0855 | Loss: 0.23132 (Avg: 0.24718) | Speed: 0.90 batch/s
+  [Epoch 009/010] Batch 0855/0855 | Loss: 0.20928 (Avg: 0.24701) | Speed: 0.90 batch/s
+--> [Epoch 009/010 | 1016.1s | Elapsed: 2.52h | Rem: 12.48h] Train Loss: 0.24701 | Val PSNR: 24.12 dB (MM: 27.09) | Val SSIM: 0.9021 | LR: 5.87e-06
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 24.12 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+  [Epoch 010/010] Batch 0100/0855 | Loss: 0.24145 (Avg: 0.24689) | Speed: 0.95 batch/s
+  [Epoch 010/010] Batch 0200/0855 | Loss: 0.23920 (Avg: 0.24459) | Speed: 0.96 batch/s
+  [Epoch 010/010] Batch 0300/0855 | Loss: 0.24245 (Avg: 0.24400) | Speed: 0.95 batch/s
+  [Epoch 010/010] Batch 0400/0855 | Loss: 0.24983 (Avg: 0.24425) | Speed: 0.93 batch/s
+  [Epoch 010/010] Batch 0500/0855 | Loss: 0.23837 (Avg: 0.24452) | Speed: 0.93 batch/s
+  [Epoch 010/010] Batch 0600/0855 | Loss: 0.21694 (Avg: 0.24531) | Speed: 0.93 batch/s
+  [Epoch 010/010] Batch 0700/0855 | Loss: 0.25376 (Avg: 0.24559) | Speed: 0.92 batch/s
+  [Epoch 010/010] Batch 0800/0855 | Loss: 0.20175 (Avg: 0.24548) | Speed: 0.91 batch/s
+  [Epoch 010/010] Batch 0855/0855 | Loss: 0.24648 (Avg: 0.24543) | Speed: 0.91 batch/s
+--> [Epoch 010/010 | 1002.6s | Elapsed: 2.80h | Rem: 12.20h] Train Loss: 0.24543 | Val PSNR: 24.36 dB (MM: 27.23) | Val SSIM: 0.9023 | LR: 1.00e-06
+    [* BEST PAPER CHECKPOINT SAVED] Val PSNR: 24.36 dB -> checkpoints/paper_exact/heromamba_paper\best.pth
+
+[Schedule Complete] Reached target epoch 10.
+
+====================================================================================
+ FINAL LSUI TEST EVALUATION (429 Images): HEROMAMBA_PAPER
+====================================================================================
+ Best Epoch:         10
+ Total Train Time:   2.82 hours
+ Total Test Images:  429
+ Average PSNR:       24.33 dB
+ Mean-Matched PSNR:  27.46 dB
+ Average SSIM:       0.9025
+ Average Latency:    77.01 ms/img
+ Full Log Saved:     E:\sem5_project\logs\paper_exact\heromamba_paper_20261112_104403.log
+====================================================================================
+Saved test summary JSON -> checkpoints/paper_exact/heromamba_paper\test_results.json

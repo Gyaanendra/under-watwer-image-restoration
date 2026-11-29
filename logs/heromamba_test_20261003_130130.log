@@ -1,0 +1,75 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-10-03 13:01:30
+ Log File:  E:\sem5_project\logs\heromamba_test_20261003_130130.log
+================================================================================
+Command line arguments: {'checkpoint': 'checkpoints/heromamba/heromamba_best.pth', 'base_dim': 32, 'img_size': 256, 'scan_mode': 'auto', 'dataset_type': 'lsui', 'data_dir': 'dataset/LSUI', 'splits_csv': None, 'results_dir': 'results/heromamba', 'log_dir': 'logs', 'num_visuals': 20, 'max_samples': None, 'cpu': False}
+Loading checkpoint weights from: checkpoints/heromamba/heromamba_best.pth
+Model weights loaded successfully.
+
+================================================================================
+ STARTING HERO-MAMBA TESTING & EVALUATION
+ Device:         cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Fast SSM Mamba: False
+ Scan Mode:      auto (using 2D scan: True)
+ Resolution:     256x256
+ Results Folder: E:\sem5_project\results\heromamba
+================================================================================
+Loaded 429 pairs for split 'test' from LSUI
+
+--- Running Inference on Test Dataset ---
+Sample 0010/0429 | PSNR: 24.36 dB | SSIM: 0.9128 | Latency: 232.6 ms
+Sample 0020/0429 | PSNR: 19.78 dB | SSIM: 0.8236 | Latency: 241.5 ms
+Sample 0030/0429 | PSNR: 21.59 dB | SSIM: 0.7098 | Latency: 248.9 ms
+Sample 0040/0429 | PSNR: 24.02 dB | SSIM: 0.8361 | Latency: 212.0 ms
+Sample 0050/0429 | PSNR: 24.43 dB | SSIM: 0.8856 | Latency: 249.9 ms
+Sample 0060/0429 | PSNR: 22.61 dB | SSIM: 0.9550 | Latency: 234.2 ms
+Sample 0070/0429 | PSNR: 21.67 dB | SSIM: 0.7364 | Latency: 280.9 ms
+Sample 0080/0429 | PSNR: 24.74 dB | SSIM: 0.9446 | Latency: 246.8 ms
+Sample 0090/0429 | PSNR: 21.95 dB | SSIM: 0.8437 | Latency: 258.4 ms
+Sample 0100/0429 | PSNR: 22.46 dB | SSIM: 0.8549 | Latency: 238.8 ms
+Sample 0110/0429 | PSNR: 20.11 dB | SSIM: 0.7734 | Latency: 245.3 ms
+Sample 0120/0429 | PSNR: 19.31 dB | SSIM: 0.9076 | Latency: 285.2 ms
+Sample 0130/0429 | PSNR: 18.27 dB | SSIM: 0.7170 | Latency: 288.6 ms
+Sample 0140/0429 | PSNR: 15.99 dB | SSIM: 0.8560 | Latency: 273.3 ms
+Sample 0150/0429 | PSNR: 20.56 dB | SSIM: 0.8913 | Latency: 261.5 ms
+Sample 0160/0429 | PSNR: 25.64 dB | SSIM: 0.9525 | Latency: 256.1 ms
+Sample 0170/0429 | PSNR: 17.30 dB | SSIM: 0.8911 | Latency: 270.2 ms
+Sample 0180/0429 | PSNR: 22.11 dB | SSIM: 0.9576 | Latency: 247.7 ms
+Sample 0190/0429 | PSNR: 22.68 dB | SSIM: 0.9418 | Latency: 267.5 ms
+Sample 0200/0429 | PSNR: 24.66 dB | SSIM: 0.8891 | Latency: 280.0 ms
+Sample 0210/0429 | PSNR: 22.59 dB | SSIM: 0.8653 | Latency: 237.4 ms
+Sample 0220/0429 | PSNR: 27.37 dB | SSIM: 0.9662 | Latency: 243.0 ms
+Sample 0230/0429 | PSNR: 23.27 dB | SSIM: 0.9256 | Latency: 228.9 ms
+Sample 0240/0429 | PSNR: 20.96 dB | SSIM: 0.8520 | Latency: 244.0 ms
+Sample 0250/0429 | PSNR: 27.07 dB | SSIM: 0.9077 | Latency: 267.8 ms
+Sample 0260/0429 | PSNR: 23.92 dB | SSIM: 0.8465 | Latency: 259.0 ms
+Sample 0270/0429 | PSNR: 25.37 dB | SSIM: 0.8510 | Latency: 283.9 ms
+Sample 0280/0429 | PSNR: 24.41 dB | SSIM: 0.9157 | Latency: 267.6 ms
+Sample 0290/0429 | PSNR: 22.17 dB | SSIM: 0.8296 | Latency: 263.3 ms
+Sample 0300/0429 | PSNR: 25.56 dB | SSIM: 0.8915 | Latency: 246.5 ms
+Sample 0310/0429 | PSNR: 25.22 dB | SSIM: 0.7355 | Latency: 283.3 ms
+Sample 0320/0429 | PSNR: 26.57 dB | SSIM: 0.9509 | Latency: 282.8 ms
+Sample 0330/0429 | PSNR: 22.55 dB | SSIM: 0.9147 | Latency: 258.2 ms
+Sample 0340/0429 | PSNR: 23.25 dB | SSIM: 0.9508 | Latency: 250.7 ms
+Sample 0350/0429 | PSNR: 25.79 dB | SSIM: 0.9096 | Latency: 284.4 ms
+Sample 0360/0429 | PSNR: 25.16 dB | SSIM: 0.9544 | Latency: 267.5 ms
+Sample 0370/0429 | PSNR: 24.01 dB | SSIM: 0.8733 | Latency: 271.6 ms
+Sample 0380/0429 | PSNR: 24.21 dB | SSIM: 0.8430 | Latency: 244.9 ms
+Sample 0390/0429 | PSNR: 22.71 dB | SSIM: 0.8820 | Latency: 289.0 ms
+Sample 0400/0429 | PSNR: 25.09 dB | SSIM: 0.9058 | Latency: 266.9 ms
+Sample 0410/0429 | PSNR: 23.94 dB | SSIM: 0.8554 | Latency: 188.2 ms
+Sample 0420/0429 | PSNR: 24.67 dB | SSIM: 0.9372 | Latency: 259.5 ms
+Sample 0429/0429 | PSNR: 17.12 dB | SSIM: 0.9036 | Latency: 247.6 ms
+
+================================================================================
+ HERO-MAMBA TEST RESULTS SUMMARY
+ Total Test Images:  429
+ Average PSNR:       23.24 dB
+ Average SSIM:       0.8940
+ Average Latency:    259.78 ms per image
+ Visual Outputs:     E:\sem5_project\results\heromamba\visual_comparisons
+================================================================================
+
+
+[Done] Testing finished. Full logs saved at: E:\sem5_project\logs\heromamba_test_20261003_130130.log

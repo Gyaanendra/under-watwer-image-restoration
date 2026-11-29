@@ -1,0 +1,39 @@
+================================================================================
+ WaterMamba Logger Initialized
+ Timestamp: 2026-11-11 23:35:39
+ Log File:  E:\sem5_project\logs\paper_exact\watermamba_paper_20261111_233539.log
+================================================================================
+
+====================================================================================
+ EXACT PAPER RUNNER: WATERMAMBA_PAPER
+ Device:       cuda (NVIDIA GeForce RTX 4060 Laptop GPU)
+ Resolution:   256x256 | Scan Mode: 1d (Exact Paper 4-Way)
+ Batch Size:   2 x GradAccum 1 = Effective Batch 2
+ Mixed Prec:   BF16 Autocast (S6 in FP32)
+ Time Budget:  15.00 hours | Target Max Epochs: 750
+====================================================================================
+[CUDA-SSM] Compiling sm_89 selective_scan kernel -> selective_scan_cuda.dll ...
+[CUDA-SSM] Compilation successful.
+[CUDA-SSM Self-Check] Fwd max diff: 7.63e-06 | Bwd max rel diff: 4.35e-07
+[CUDA-SSM] Fast CUDA selective scan wired into WaterMamba & HeroMamba (scan_mode='1d').
+ Architecture: WaterMamba (arXiv:2405.08419) | 1D 4-Way SOSS + CCOSS + MSFFN + L1
+ Parameters:   9.929 M
+Loaded 3423 pairs for split 'train' from LSUI
+Loaded 427 pairs for split 'val' from LSUI
+Loaded 429 pairs for split 'test' from LSUI
+[VRAM Check @ Step 1] Peak Memory Allocated: 3300.7 MB (3.22 GB)
+  [Epoch 001/750] Batch 0100/1711 | Loss: 0.05717 (Avg: 0.09539) | Speed: 0.78 batch/s
+Traceback (most recent call last):
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 415, in <module>
+    main()
+    ~~~~^^
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 295, in main
+    train_loss = train_one_epoch(
+        net=net,
+    ...<11 lines>...
+        max_vram_gb=args.max_vram_gb,
+    )
+  File "E:\sem5_project\scripts\paper_exact\train_paper_model.py", line 108, in train_one_epoch
+    running_loss += loss_raw.item()
+                    ~~~~~~~~~~~~~^^
+KeyboardInterrupt
